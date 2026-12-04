@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F5F2EB;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --border: #E2DDD2;
+  --border-hover: rgba(17, 17, 17, 0.25);
+  --foreground: #111111;
+  --muted-foreground: #57534E;
+  --subtle-foreground: #8C827A;
+  --primary: #111111;
+  --accent-glow: rgba(17, 17, 17, 0.04);
+}
+
+html {
+  scroll-behavior: auto; /* Handled smoothly by Lenis */
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Mobile tap & input safeguards */
+input, textarea, button, select {
+  font-size: 16px; /* Prevents auto-zoom on iOS */
+  touch-action: manipulation;
+}
+
+/* Architectural dot grid for Cream canvas */
+.cosmic-grid {
+  background-size: 32px 32px;
+  background-image: 
+    radial-gradient(circle, rgba(17, 17, 17, 0.065) 1px, transparent 1px);
+}
