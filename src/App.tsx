@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { Hero } from '@/components/sections/Hero';
 import { Skills } from '@/components/sections/Skills';
+import { FolderGrid } from '@/components/sections/FolderGrid';
 import { Experience } from '@/components/sections/Experience';
 import { ProjectsPortal } from '@/components/sections/ProjectsPortal';
 import { Projects } from '@/components/sections/Projects';
@@ -34,6 +35,7 @@ export const App: React.FC = () => {
       <main className="relative z-10 overflow-hidden">
         <Hero />
         <Skills />
+        <FolderGrid />
         <Experience />
         <ProjectsPortal />
         <Projects />
