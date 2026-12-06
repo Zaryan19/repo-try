@@ -9,8 +9,6 @@ import { Hero } from '@/components/sections/Hero';
 import { Skills } from '@/components/sections/Skills';
 import { FolderGrid } from '@/components/sections/FolderGrid';
 import { Experience } from '@/components/sections/Experience';
-import { ProjectsPortal } from '@/components/sections/ProjectsPortal';
-import { Projects } from '@/components/sections/Projects';
 import { Contact } from '@/components/sections/Contact';
 
 export const App: React.FC = () => {
@@ -37,8 +35,6 @@ export const App: React.FC = () => {
         <Skills />
         <FolderGrid />
         <Experience />
-        <ProjectsPortal />
-        <Projects />
         <Contact />
       </main>
 

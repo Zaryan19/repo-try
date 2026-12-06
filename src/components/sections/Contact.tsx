@@ -179,17 +179,9 @@ export const Contact: React.FC = () => {
 
               {/* Quick Details */}
               <div className="space-y-3 text-xs sm:text-sm text-[#57534E]">
-                <div className="flex items-center justify-between py-2 border-b border-[#E2DDD2]">
+                <div className="flex items-center justify-between py-2">
                   <span>Location</span>
                   <span className="font-semibold text-[#111111]">{PERSONAL_CONFIG.location}</span>
-                </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#E2DDD2]">
-                  <span>Timezone</span>
-                  <span className="font-semibold text-[#111111]">{PERSONAL_CONFIG.bentoStats.timezone}</span>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <span>Typical Response</span>
-                  <span className="font-semibold text-emerald-600">&lt; 12 Hours</span>
                 </div>
               </div>
             </div>

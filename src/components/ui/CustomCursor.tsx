@@ -221,7 +221,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       set.r(rotation);
       set.sx(jelly.sx);
       set.sy(jelly.sy);
-      set.opacity(hidden ? 0 : 1);
+      set.opacity(0);
       set.dotOpacity(hidden ? 0 : 1);
     }
   }, []);
