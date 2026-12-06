@@ -20,8 +20,8 @@ export const Dock: React.FC = () => {
   const navItems: DockItem[] = [
     { label: 'Home', icon: <Home className="w-3.5 h-3.5 md:w-4 md:h-4" />, onClick: () => scrollTo('home') },
     { label: 'Skills', icon: <Code2 className="w-3.5 h-3.5 md:w-4 md:h-4" />, onClick: () => scrollTo('skills') },
-    { label: 'Experience', icon: <Briefcase className="w-3.5 h-3.5 md:w-4 md:h-4" />, onClick: () => scrollTo('experience') },
     { label: 'Projects', icon: <FolderGit2 className="w-3.5 h-3.5 md:w-4 md:h-4" />, onClick: () => scrollTo('projects') },
+    { label: 'Experience', icon: <Briefcase className="w-3.5 h-3.5 md:w-4 md:h-4" />, onClick: () => scrollTo('experience') },
     { label: 'Contact', icon: <Send className="w-3.5 h-3.5 md:w-4 md:h-4" />, onClick: () => scrollTo('contact') },
   ];
 
