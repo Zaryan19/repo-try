@@ -296,7 +296,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         if (active.el) release();
         return;
       }
-      const t = target?.closest?.(".cursor-can-hover") as HTMLElement | null;
+      const t = target?.closest?.("button.cursor-can-hover, a.cursor-can-hover") as HTMLElement | null;
       if (t === active.el) return;
       if (active.el) release();
       if (t) acquire(t);
