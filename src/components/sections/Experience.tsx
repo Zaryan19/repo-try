@@ -1,16 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { EXPERIENCE_DATA } from '@/data/config';
 import { MapPin, TrendingUp, CheckCircle2 } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const Experience: React.FC = () => {
   const containerRef = useRef<HTMLElement | null>(null);
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [lineMetrics, setLineMetrics] = useState({
@@ -49,70 +45,32 @@ export const Experience: React.FC = () => {
     return () => window.removeEventListener('resize', updateLineMetrics);
   }, [updateLineMetrics]);
 
-  useGSAP(
-    () => {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) return;
-
-      const cards = gsap.utils.toArray<HTMLElement>('.experience-focus-card');
-      if (!cards.length) return;
-
-      cards.forEach((card, i) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: 'top center+=80',
-          end: 'bottom center-=80',
-          onEnter: () => {
-            setActiveIndex(i);
-            gsap.to(card, {
-              opacity: 1,
-              scale: 1,
-              borderColor: '#111111',
-              boxShadow: '0 20px 45px rgba(17, 17, 17, 0.08)',
-              duration: 0.4,
-              ease: 'power2.out',
-            });
-          },
-          onEnterBack: () => {
-            setActiveIndex(i);
-            gsap.to(card, {
-              opacity: 1,
-              scale: 1,
-              borderColor: '#111111',
-              boxShadow: '0 20px 45px rgba(17, 17, 17, 0.08)',
-              duration: 0.4,
-              ease: 'power2.out',
-            });
-          },
-          onLeave: () => {
-            gsap.to(card, {
-              opacity: 0.45,
-              scale: 0.98,
-              borderColor: '#E2DDD2',
-              boxShadow: '0 4px 15px rgba(17, 17, 17, 0.02)',
-              duration: 0.4,
-              ease: 'power2.out',
-            });
-          },
-          onLeaveBack: () => {
-            if (i !== 0) {
-              gsap.to(card, {
-                opacity: 0.45,
-                scale: 0.98,
-                borderColor: '#E2DDD2',
-                boxShadow: '0 4px 15px rgba(17, 17, 17, 0.02)',
-                duration: 0.4,
-                ease: 'power2.out',
-              });
+  // Single source of truth: one IntersectionObserver observing the card elements
+  // at the vertical center of the viewport (no percentage thresholds).
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.index);
+            if (!Number.isNaN(idx)) {
+              setActiveIndex(idx);
             }
-          },
+          }
         });
-      });
+      },
+      {
+        rootMargin: '-50% 0px -50% 0px',
+        threshold: 0,
+      }
+    );
 
-      ScrollTrigger.refresh();
-    },
-    { scope: containerRef }
-  );
+    cardRefs.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -159,7 +117,7 @@ export const Experience: React.FC = () => {
 
               <div className="space-y-8 md:space-y-12">
                 {EXPERIENCE_DATA.map((item, idx) => {
-                  const isActive = activeIndex === idx;
+                  const isActive = idx === activeIndex;
 
                   return (
                     <div
@@ -170,7 +128,7 @@ export const Experience: React.FC = () => {
                       <div className="flex items-start justify-center md:justify-end gap-4 pt-2 relative">
                         {/* Year + Company label (desktop only; mobile shows period inside card above title) */}
                         <div
-                          className={`hidden md:block text-right transition-colors duration-300 ${
+                          className={`hidden md:block text-right transition-colors duration-400 ease-out ${
                             isActive ? 'text-[#111111]' : 'text-[#8C827A]'
                           }`}
                         >
@@ -192,7 +150,7 @@ export const Experience: React.FC = () => {
                             ref={(el) => {
                               nodeRefs.current[idx] = el;
                             }}
-                            className={`rounded-full transition-all duration-300 ${
+                            className={`rounded-full transition-all duration-400 ease-out ${
                               isActive
                                 ? 'w-4 h-4 bg-[#111111] border-2 border-[#111111]'
                                 : 'w-[10px] h-[10px] bg-[#F5F2EB] border-2 border-[#8C827A]'
@@ -201,13 +159,17 @@ export const Experience: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Right Cell: Experience Card */}
+                      {/* Right Cell: Experience Card — visual state driven ONLY by isActive */}
                       <div
-                        className="experience-focus-card p-7 md:p-9 rounded-3xl bg-white border border-[#E2DDD2] transition-all duration-300 space-y-5 shadow-sm will-change-transform"
-                        style={{
-                          opacity: idx === 0 ? 1 : 0.45,
-                          transform: idx === 0 ? 'scale(1)' : 'scale(0.98)',
+                        ref={(el) => {
+                          cardRefs.current[idx] = el;
                         }}
+                        data-index={idx}
+                        className={`p-7 md:p-9 rounded-3xl bg-white border space-y-5 will-change-transform transition-all duration-400 ease-out ${
+                          isActive
+                            ? 'opacity-100 scale-100 border-[#111111] shadow-[0_20px_45px_rgba(17,17,17,0.08)]'
+                            : 'opacity-45 scale-[0.98] border-[#E2DDD2] shadow-[0_4px_15px_rgba(17,17,17,0.02)]'
+                        }`}
                       >
                         {/* Header row */}
                         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-[#E2DDD2] pb-4">

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { PERSONAL_CONFIG } from '@/data/config';
 import { useToast } from '@/context/ToastContext';
-import { Copy, Check, Send, ArrowUpRight, MessageSquare } from 'lucide-react';
+import { Copy, Check, Send, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -132,10 +132,6 @@ export const Contact: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Kinetic Giant Display Headline */}
         <div className="mb-16 text-center max-w-4xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2DDD2] text-xs font-mono text-[#57534E] shadow-sm">
-            <MessageSquare className="w-3.5 h-3.5 text-[#111111]" />
-            <span>Direct Inquiries</span>
-          </div>
           <h2
             ref={headlineRef}
             className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#111111] leading-[1.05] uppercase will-change-transform"

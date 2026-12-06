@@ -1,9 +1,20 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { SKILLS_DATA } from '@/data/config';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<number>(0);
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const toolsScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollTools = (direction: 'left' | 'right') => {
+    if (!toolsScrollRef.current) return;
+    const amount = 260;
+    toolsScrollRef.current.scrollBy({
+      left: direction === 'left' ? -amount : amount,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <section id="skills" className="py-24 md:py-36 relative z-10 border-t border-border/40">
@@ -81,12 +92,22 @@ export const Skills: React.FC = () => {
           })}
         </div>
 
-        {/* Infinite Velocity Marquee of All Core Tools */}
-        <div className="mt-16 pt-8 border-t border-border/40 overflow-hidden relative select-none">
-          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          
-          <div className="flex w-max gap-4 animate-[marquee_25s_linear_infinite] hover:[animation-play-state:paused]">
+        {/* Scrollable Core Tools Bar with Left/Right Buttons */}
+        <div className="mt-16 pt-8 border-t border-border/40 relative flex items-center gap-3 select-none">
+          <button
+            type="button"
+            onClick={() => scrollTools('left')}
+            aria-label="Scroll tools left"
+            className="cursor-can-hover w-8 h-8 rounded-full bg-surface border border-border hover:border-border-hover flex items-center justify-center text-foreground shrink-0 transition-colors shadow-sm [&>*]:pointer-events-none"
+          >
+            <ChevronLeft className="w-4 h-4 pointer-events-none" />
+          </button>
+
+          <div
+            ref={toolsScrollRef}
+            className="flex items-center gap-3 overflow-x-auto scroll-smooth no-scrollbar py-1"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
             {[
               "TypeScript", "React 19", "GSAP ScrollTrigger", "Lenis Smooth Scroll",
               "Tailwind CSS", "Node.js", "Go", "PostgreSQL", "Redis",
@@ -94,13 +115,21 @@ export const Skills: React.FC = () => {
             ].map((tool, i) => (
               <span
                 key={i}
-                className="cursor-can-hover px-4 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-muted-foreground flex items-center gap-2 hover:border-foreground/40 hover:text-foreground transition-colors [&>*]:pointer-events-none"
+                className="px-4 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-muted-foreground whitespace-nowrap shrink-0 hover:border-foreground/40 hover:text-foreground transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pointer-events-none" />
-                <span className="pointer-events-none">{tool}</span>
+                {tool}
               </span>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => scrollTools('right')}
+            aria-label="Scroll tools right"
+            className="cursor-can-hover w-8 h-8 rounded-full bg-surface border border-border hover:border-border-hover flex items-center justify-center text-foreground shrink-0 transition-colors shadow-sm [&>*]:pointer-events-none"
+          >
+            <ChevronRight className="w-4 h-4 pointer-events-none" />
+          </button>
         </div>
       </div>
     </section>
