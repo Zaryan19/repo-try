@@ -84,7 +84,7 @@ export const Hero: React.FC = () => {
 
       {/* Centered Full-Height Editorial Portrait (Background/Midground Layer, z-10) */}
       {/* Outer container ensures 100% dead-centered horizontal positioning without transform collision */}
-      <div className="absolute inset-x-0 bottom-0 flex justify-center items-end pl-6 md:pl-14 pointer-events-none select-none z-10 h-[86vh] max-h-[860px]">
+      <div className="absolute inset-x-0 bottom-0 flex justify-center md:justify-end md:pr-[310px] lg:pr-[360px] items-end pointer-events-none select-none z-10 h-[86vh] max-h-[860px]">
         <div
           ref={portraitRef}
           className="h-full w-auto max-w-[44vw] md:max-w-[420px] flex items-end justify-center pointer-events-none select-none will-change-transform"
