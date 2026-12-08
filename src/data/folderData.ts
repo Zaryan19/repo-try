@@ -18,13 +18,13 @@ export const FOLDERS: FolderItem[] = [
   {
     id: 'projects',
     title: 'Projects',
-    count: 6,
+    count: 7,
     accent: '#111111',
     images: [
-      placeholder('E8E3D9', '01'),
-      placeholder('E2DDD2', '02'),
-      placeholder('D8D2C5', '03'),
-      placeholder('E8E3D9', '04'),
+      '/images/projects/Projects (1).png',
+      '/images/projects/Projects (2).png',
+      '/images/projects/Projects (3).png',
+      '/images/projects/Projects (4).png',
     ],
   },
   {
@@ -37,18 +37,6 @@ export const FOLDERS: FolderItem[] = [
       placeholder('E8E3D9', 'Cert 02'),
       placeholder('D8D2C5', 'Cert 03'),
       placeholder('E2DDD2', 'Cert 04'),
-    ],
-  },
-  {
-    id: 'awards',
-    title: 'Awards',
-    count: 4,
-    accent: '#D97706',
-    images: [
-      placeholder('D8D2C5', 'Award 01'),
-      placeholder('E8E3D9', 'Award 02'),
-      placeholder('E2DDD2', 'Award 03'),
-      placeholder('D8D2C5', 'Award 04'),
     ],
   },
 ];

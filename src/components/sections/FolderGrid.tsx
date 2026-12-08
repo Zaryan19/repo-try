@@ -4,7 +4,6 @@ import { FOLDERS } from '@/data/folderData';
 import { PROJECTS_DATA, type Project } from '@/data/projects';
 import { MockupView } from '@/components/ui/MockupView';
 import { ProjectModal } from '@/components/sections/ProjectModal';
-import { ArrowUpRight } from 'lucide-react';
 
 // ─── Tab IDs match folder IDs ─────────────────────────────────────────────────
 const TABS = FOLDERS.map((f) => ({ id: f.id, label: f.title }));
@@ -33,8 +32,8 @@ export const FolderGrid: React.FC = () => {
           </h2>
         </div>
 
-        {/* 3-column folder grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {/* 2-column folder grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
           {FOLDERS.map((folder) => (
             <FolderCard
               key={folder.id}
@@ -84,6 +83,7 @@ export const FolderGrid: React.FC = () => {
         </div>
 
         {/* Content grid: Projects get full auto-scrolling interactive cards; others get 16:10 gallery */}
+        {/* Content grid: Projects get full auto-scrolling interactive cards; others get 16:10 gallery */}
         {activeTab === 'projects' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {PROJECTS_DATA.map((project) => (
@@ -131,15 +131,30 @@ interface AutoScrollProjectCardProps {
 
 const AutoScrollProjectCard: React.FC<AutoScrollProjectCardProps> = ({ project, onSelect }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
+  const visibleTech = project.languagesAndFrameworks.slice(0, 4);
+  const extraCount =
+    project.languagesAndFrameworks.length + project.toolsAndInfra.length - visibleTech.length;
 
   return (
-    <div className="group flex flex-col rounded-3xl bg-white border border-[#E2DDD2] hover:border-[#111111]/25 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5">
-      {/* Hover Auto-Scroll Preview (10s constant linear scroll) */}
+    <div
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      className="group flex flex-col rounded-3xl bg-white border border-[#E2DDD2] hover:border-[#111111]/25 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 cursor-pointer text-left"
+    >
+      {/* Top Viewport: Fixed-aspect-ratio Hover Auto-Scroll Preview (10s constant linear scroll) */}
       <div
-        onClick={onSelect}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="relative w-full aspect-[16/11] overflow-hidden bg-zinc-950 cursor-pointer select-none"
+        className="relative w-full aspect-[16/11] overflow-hidden bg-zinc-950 select-none"
       >
         <div
           className="w-full absolute top-0 left-0"
@@ -151,60 +166,54 @@ const AutoScrollProjectCard: React.FC<AutoScrollProjectCardProps> = ({ project, 
             willChange: 'transform',
           }}
         >
-          <MockupView project={project} />
+          {!imgError ? (
+            <img
+              src={project.imageUrl}
+              alt={project.title}
+              onError={() => setImgError(true)}
+              className="w-full h-auto block"
+            />
+          ) : (
+            <MockupView project={project} />
+          )}
         </div>
         <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
       </div>
 
-      {/* Card Content & Footer */}
+      {/* Tier 1 Card Body: Strictly Header Row, 1-Line Hook, and Core Tech Pills */}
       <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
-        <div>
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#57534E]">
-              {project.category} · {project.year}
-            </span>
-            <span className="text-[11px] font-mono text-emerald-600 font-semibold">
-              {project.metrics.split('·')[0]}
+        <div className="space-y-2">
+          {/* 1. Header Row: Title + Category • Year */}
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="text-lg font-bold text-[#111111] truncate">
+              {project.title}
+            </h3>
+            <span className="text-[11px] font-mono text-[#57534E] shrink-0">
+              {project.category} • {project.year}
             </span>
           </div>
 
-          <h3
-            onClick={onSelect}
-            className="text-lg md:text-xl font-bold text-[#111111] transition-colors cursor-pointer flex items-center justify-between"
-          >
-            <span>{project.title}</span>
-            <ArrowUpRight className="w-4 h-4 text-[#57534E] group-hover:text-[#111111] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-          </h3>
-
-          <p className="text-xs md:text-sm text-[#57534E] leading-relaxed mt-2 line-clamp-2">
-            {project.summary}
+          {/* 2. 1-Line Hook */}
+          <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed line-clamp-2">
+            {project.hook}
           </p>
         </div>
 
-        {/* Tech Stack Pills & Action Button */}
-        <div className="pt-2 border-t border-[#E2DDD2] flex items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            {project.frontendTech.slice(0, 3).map((tech, i) => (
-              <span
-                key={i}
-                className="px-2 py-0.5 rounded-md bg-[#F5F2EB] border border-[#E2DDD2] text-[10px] font-mono text-[#57534E]"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.frontendTech.length > 3 && (
-              <span className="px-1.5 py-0.5 rounded-md bg-[#F5F2EB] text-[10px] font-mono text-[#8C827A]">
-                +{project.frontendTech.length - 3}
-              </span>
-            )}
-          </div>
-
-          <button
-            onClick={onSelect}
-            className="cursor-can-hover text-xs font-semibold text-[#111111] hover:underline underline-offset-4 shrink-0 [&>*]:pointer-events-none"
-          >
-            <span>Details →</span>
-          </button>
+        {/* 3. Core Tech Pills (Max 4) + +N badge */}
+        <div className="pt-3 border-t border-[#E2DDD2] flex flex-wrap items-center gap-1.5">
+          {visibleTech.map((tech, i) => (
+            <span
+              key={i}
+              className="px-2.5 py-0.5 rounded-md bg-[#F5F2EB] text-[#111111] border border-[#111111]/10 text-[10px] font-mono"
+            >
+              {tech}
+            </span>
+          ))}
+          {extraCount > 0 && (
+            <span className="px-2 py-0.5 rounded-md bg-[#F5F2EB] text-[#57534E] border border-[#111111]/10 text-[10px] font-mono">
+              +{extraCount}
+            </span>
+          )}
         </div>
       </div>
     </div>

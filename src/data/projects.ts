@@ -1,19 +1,16 @@
 export interface Project {
   id: string;
   title: string;
-  subtitle: string;
-  category: 'Full Stack' | 'Web3 / AI' | 'Creative / 3D' | 'Systems';
-  summary: string;
-  description: string;
-  highlights: string[];
-  frontendTech: string[];
-  backendTech: string[];
-  metrics: string;
+  category: string;
   year: string;
-  liveUrl: string;
-  githubUrl: string;
-  color: string;
-  gradient: string;
+  role?: string;
+  hook: string;
+  problem: string;
+  solution: string[];
+  results: string[];
+  languagesAndFrameworks: string[];
+  toolsAndInfra: string[];
+  imageUrl: string;
   accentHex: string;
   mockupTheme: {
     badge: string;
@@ -28,124 +25,107 @@ export interface Project {
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: "aether-os",
-    title: "AetherOS Cloud Workspace",
-    subtitle: "Autonomous Cloud Operating System & AI Agent Hub",
-    category: "Web3 / AI",
-    summary: "A spatial browser-based cloud OS orchestrating multi-agent LLM workflows with sub-10ms UI reactivity.",
-    description: "AetherOS re-imagines productivity by running a virtual desktop environment directly in the browser. It features a window management subsystem, streaming LLM agent dispatching, and sandboxed code execution with collaborative multi-user state synchronization.",
-    highlights: [
-      "Custom virtual window manager with docking, tiling, and smooth spring-snapping physics.",
-      "Zero-latency streaming token renderer with syntax highlighting and live execution sandboxes.",
-      "GPU-accelerated window compositing maintaining 60fps under intensive agent workloads."
-    ],
-    frontendTech: ["React 19", "TypeScript", "Tailwind CSS", "GSAP", "Zustand"],
-    backendTech: ["Node.js", "WebSockets", "Docker", "Redis", "Cloudflare Workers"],
-    metrics: "45k+ Active Sandboxes · <12ms p95 Event Latency",
+    id: "hyperstream-analytics",
+    title: "HyperStream Telemetry",
+    category: "SaaS Platform",
     year: "2026",
-    liveUrl: "https://example.com/aether",
-    githubUrl: "https://github.com/example/aether-os",
-    color: "from-blue-600/20 via-indigo-500/20 to-purple-600/20",
-    gradient: "linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)",
-    accentHex: "#6366f1",
+    role: "Lead Full-Stack Developer",
+    hook: "Zero-latency financial telemetry & live orderbook streaming platform handling 100k+ ticks/sec.",
+    problem: "Legacy financial dashboards suffered from severe DOM thrashing and dropped frames when rendering high-frequency WebSocket orderbook updates, causing traders to miss execution windows.",
+    solution: [
+      "Offloaded binary WebSocket decoding to dedicated Web Workers to keep the main UI thread completely unblocked.",
+      "Built an adaptive Canvas 2D rendering layer with viewport culling for 60fps depth charts.",
+      "Implemented lock-free ring buffers in React state to batch high-frequency updates cleanly."
+    ],
+    results: [
+      "1.8ms average render frame time at 100k+ ticks/second.",
+      "0% dropped frames during peak market volatility.",
+      "48% reduction in client memory footprint compared to SVG-based charts."
+    ],
+    languagesAndFrameworks: ["TypeScript", "React 19", "Next.js", "Tailwind CSS", "Node.js"],
+    toolsAndInfra: ["Web Workers", "Canvas 2D", "Redis", "TimescaleDB", "Docker"],
+    imageUrl: "/images/projects/Projects (1).png",
+    accentHex: "#111111",
     mockupTheme: {
-      badge: "AetherOS v2.4 · Multi-Agent Runtime",
-      heroHeadline: "Next-Generation Spatial Computing For Autonomous Agents",
-      subtext: "Orchestrate complex cloud pipelines with sandboxed execution, real-time code sandboxes, and spatial multitasking.",
+      badge: "HyperStream v4.2 · Real-time Engine",
+      heroHeadline: "Sub-Millisecond Market Intelligence at Global Scale",
+      subtext: "Monitor high-frequency liquidity pools, tick velocity, and automated execution pipelines in one unified cockpit.",
       sections: [
         {
-          title: "Multi-Agent Cluster",
-          items: ["Agent #1: Code Synthesis (Running)", "Agent #2: Differential Security Audit (Idle)", "Agent #3: Playwright End-to-End Suite (Active)"]
+          title: "Live Orderbook Matrix",
+          items: ["BTC/USD · 64,210.50 (+1.42%)", "ETH/USD · 3,412.80 (+2.18%)", "SOL/USD · 148.90 (+5.64%)"]
         },
         {
-          title: "System Performance Telemetry",
-          items: ["FPS: 60.0 (GPU Compositor)", "Memory: 142MB / 4GB Virtual Sandbox", "Network In/Out: 4.8MB/s / 12.1MB/s"]
-        },
-        {
-          title: "Sandboxed Terminal Output",
-          items: ["$ aether run pipeline.spec.ts --watch", "✓ 48 test suites passed in 1.4s", "✓ Live port mapped to 0.0.0.0:4173"]
+          title: "Throughput Telemetry",
+          items: ["Ingestion: 142,800 msg/sec", "p99 Latency: 1.82ms", "Active Nodes: 24 Global PoPs"]
         }
       ]
     }
   },
   {
-    id: "chronos-edge",
-    title: "Chronos Distributed Stream",
-    subtitle: "High-Frequency Real-Time Telemetry & Event Engine",
-    category: "Systems",
-    summary: "Distributed event streaming platform processing millions of telemetry packets per second with live visual topology.",
-    description: "Chronos Edge delivers ultra-reliable message brokering and live visual analytics for IoT fleets and distributed clusters. Built with zero garbage-collection jitter in mind, paired with an interactive Canvas-driven telemetry dashboard.",
-    highlights: [
-      "Sub-millisecond packet ingest engine with zero-copy ring buffers and backpressure management.",
-      "Canvas-driven node graph renderer capable of visualizing 10,000 active cluster links at 60fps.",
-      "Automatic failover and partition-healing protocols tested under aggressive network degradation."
+    id: "aura-ai-workspace",
+    title: "Aura Neural Canvas",
+    category: "Web App",
+    year: "2026",
+    role: "Frontend & Motion Engineer",
+    hook: "Spatial node-graph AI workflow builder with infinite 60fps pan/zoom and instant prompt chaining.",
+    problem: "Prompt engineering teams struggled to manage complex multi-step LLM pipelines inside linear chat interfaces, losing visibility into branching context and token costs.",
+    solution: [
+      "Engineered a hardware-accelerated spatial canvas supporting 500+ connected nodes with smooth zoom.",
+      "Built real-time streaming SSE token pipes with automatic DAG cycle detection.",
+      "Designed tactile spring-physics node snapping and keyboard-first command palettes."
     ],
-    frontendTech: ["React 19", "Canvas 2D", "WebSockets", "Tailwind CSS", "TypeScript"],
-    backendTech: ["Go (Golang)", "Kafka", "ClickHouse", "gRPC", "Docker"],
-    metrics: "2.4M Events/Sec · 1.8ms Ingest Latency",
-    year: "2025",
-    liveUrl: "https://example.com/chronos",
-    githubUrl: "https://github.com/example/chronos-edge",
-    color: "from-emerald-600/20 via-teal-500/20 to-cyan-600/20",
-    gradient: "linear-gradient(135deg, #064e3b 0%, #022c22 100%)",
-    accentHex: "#10b981",
+    results: [
+      "3.2x faster prompt iteration cycles across beta engineering teams.",
+      "12ms average canvas interaction latency with 400+ active nodes.",
+      "99.4% Lighthouse Performance score on desktop."
+    ],
+    languagesAndFrameworks: ["TypeScript", "React 19", "GSAP", "Tailwind CSS", "Python"],
+    toolsAndInfra: ["FastAPI", "PostgreSQL", "Cloudflare Workers", "OpenTelemetry"],
+    imageUrl: "/images/projects/Projects (2).png",
+    accentHex: "#4F46E5",
     mockupTheme: {
-      badge: "Chronos Cluster v4.1 · 99.999% Uptime",
-      heroHeadline: "Global Telemetry Processing at Planetary Scale",
-      subtext: "Ingest, index, and visualize distributed sensor streams with sub-millisecond edge consensus.",
+      badge: "Aura Spatial v2.0 · Multi-Model",
+      heroHeadline: "Orchestrate Autonomous AI Pipelines Visually",
+      subtext: "Chain reasoning models, vector stores, and custom tool calls on an infinite 60fps spatial canvas.",
       sections: [
         {
-          title: "Active Edge Ingestion Nodes",
-          items: ["Node us-east-1: 820k msgs/sec (Healthy)", "Node eu-central: 650k msgs/sec (Healthy)", "Node ap-southeast: 940k msgs/sec (Healthy)"]
-        },
-        {
-          title: "Consensus & Replication Health",
-          items: ["Raft Consensus: Leader Node-01 Elect", "Replication Lag: 0.12ms across 5 regions", "Zero dropped packets in last 72 hours"]
-        },
-        {
-          title: "Pipeline Analytics",
-          items: ["P99 Query Time: 2.1ms", "Storage Compression Ratio: 14.2x (ZSTD)", "Active WebSocket Consumers: 18,420"]
+          title: "Active Workflow Graph",
+          items: ["Input Parser → Vector Retrieval", "Context Synthesis → Reasoning Node", "Structured JSON Output"]
         }
       ]
     }
   },
   {
-    id: "krypton-studio",
-    title: "Krypton Web Audio DAW",
-    subtitle: "Browser-Native Algorithmic Sound Design & Synthesizer",
-    category: "Creative / 3D",
-    summary: "WebAudio API powered modular synthesizer and frequency analyzer with real-time waveform visualization.",
-    description: "Krypton Studio brings professional sound design into modern browsers. Packed with dual wavetable oscillators, frequency modulation matrix, customizable filter chains, and interactive oscilloscope rendering.",
-    highlights: [
-      "Custom AudioWorklet nodes processing polyphonic synthesis in dedicated low-latency audio threads.",
-      "60fps WebGL oscilloscope and spectrum analyzer rendering crisp audio visualizers.",
-      "Full MIDI keyboard device support with touch velocity and pitch bend tracking."
-    ],
-    frontendTech: ["Web Audio API", "AudioWorklet", "TypeScript", "Canvas 2D", "Tailwind CSS"],
-    backendTech: ["WebAssembly (Rust)", "Node.js", "IndexedDB", "Vercel Edge"],
-    metrics: "4.1ms Audio Buffer Latency · 32 Polyphonic Voices",
+    id: "krypton-synth",
+    title: "Krypton Web Studio",
+    category: "Developer Tool",
     year: "2025",
-    liveUrl: "https://example.com/krypton",
-    githubUrl: "https://github.com/example/krypton-studio",
-    color: "from-amber-600/20 via-orange-500/20 to-red-600/20",
-    gradient: "linear-gradient(135deg, #78350f 0%, #451a03 100%)",
-    accentHex: "#f59e0b",
+    role: "Creative Technologist",
+    hook: "Browser-native polyphonic synthesizer and AudioWorklet DSP studio with zero-plugin latency.",
+    problem: "Web-based audio tools historically suffered from audio crackling and main-thread jank whenever UI animations ran alongside real-time DSP synthesis.",
+    solution: [
+      "Compiled Rust DSP oscillators to WebAssembly running inside dedicated AudioWorklet threads.",
+      "Built a 60fps Canvas 2D oscilloscope and spectrum analyzer decoupled from audio processing.",
+      "Added full Web MIDI API hardware controller mapping with velocity sensitivity."
+    ],
+    results: [
+      "4.1ms audio buffer latency across 32 simultaneous polyphonic voices.",
+      "Zero audio dropouts under heavy UI interaction.",
+      "Adopted by 4,000+ electronic producers for browser-based sketching."
+    ],
+    languagesAndFrameworks: ["TypeScript", "Rust", "WebAssembly", "Tailwind CSS"],
+    toolsAndInfra: ["AudioWorklet", "Web MIDI API", "IndexedDB", "Vite"],
+    imageUrl: "/images/projects/Projects (3).png",
+    accentHex: "#D97706",
     mockupTheme: {
-      badge: "Krypton AudioWorklet Engine · 96kHz / 32-bit",
-      heroHeadline: "Modular Algorithmic Synthesis Directly in Web Browsers",
-      subtext: "Craft rich soundscapes, wavetable synthesis, and reactive visualizers with zero plugin installation.",
+      badge: "Krypton AudioWorklet · 96kHz",
+      heroHeadline: "Modular Algorithmic Synthesis Directly in Browsers",
+      subtext: "Craft rich soundscapes and reactive visualizers with zero plugin installation.",
       sections: [
         {
-          title: "Oscillator Matrix & LFO",
-          items: ["OSC-1: Sawtooth Wave (Harmonic 2x)", "OSC-2: FM Modulated Square Wave (0.5x)", "LFO-1: Sine Pulse synced to 128 BPM"]
-        },
-        {
-          title: "Analog Filter & Reverb Unit",
-          items: ["Moog 24dB Low-Pass Filter (Cutoff 2.4kHz)", "Convolution Reverb: Abbey Hall Impulse", "Stereo Ping-Pong Delay: 3/16th Dotted"]
-        },
-        {
-          title: "Audio Export & MIDI Routing",
-          items: ["USB MIDI Connected: Arturia KeyStep 37", "Sample Rate: 96,000 Hz Lossless", "Direct FLAC / WAV Stems Export Ready"]
+          title: "Oscillator Matrix",
+          items: ["OSC-1: Sawtooth 2x", "OSC-2: FM Square 0.5x", "Filter: 24dB Low-Pass"]
         }
       ]
     }
@@ -153,126 +133,137 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "nexus-commerce",
     title: "Nexus Headless Engine",
-    subtitle: "Sub-Second Global Commerce & Inventory Engine",
-    category: "Full Stack",
-    summary: "High-craft headless e-commerce experience with instantaneous page transitions and dynamic inventory locks.",
-    description: "Built for top tier direct-to-consumer lifestyle brands, Nexus provides zero-lag shopping cart interactions, optimistic checkout pipelines, and international multi-currency settlement.",
-    highlights: [
-      "Optimistic UI state management ensuring instant feedback on add-to-cart and currency swaps.",
-      "Micro-animations on product cards, quick-views, and cart drawers matching luxury brand guidelines.",
-      "100/100 Core Web Vitals across all mobile and desktop simulated test suites."
-    ],
-    frontendTech: ["Next.js", "React 19", "Tailwind CSS", "Framer Motion", "TypeScript"],
-    backendTech: ["Stripe API", "PostgreSQL", "Redis", "Cloudflare CDN", "GraphQL"],
-    metrics: "0.28s Page Load · 14.8% Conversion Lift",
+    category: "SaaS Platform",
     year: "2026",
-    liveUrl: "https://example.com/nexus",
-    githubUrl: "https://github.com/example/nexus-commerce",
-    color: "from-purple-600/20 via-pink-500/20 to-rose-600/20",
-    gradient: "linear-gradient(135deg, #581c87 0%, #3b0764 100%)",
-    accentHex: "#ec4899",
+    role: "Lead Frontend Architect",
+    hook: "Sub-second headless e-commerce storefront with optimistic cart state and global edge caching.",
+    problem: "High-traffic direct-to-consumer drops experienced checkout bottlenecks and sluggish page transitions that hurt mobile conversion rates.",
+    solution: [
+      "Architected an edge-cached Next.js storefront with optimistic UI cart and currency switching.",
+      "Implemented distributed inventory locking in Redis to prevent overselling during flash drops.",
+      "Crafted interruptible drawer and product-card transitions tuned for mobile touch."
+    ],
+    results: [
+      "0.28s median page load time globally.",
+      "14.8% conversion lift on mobile checkout flows.",
+      "100/100 Core Web Vitals across mobile and desktop."
+    ],
+    languagesAndFrameworks: ["TypeScript", "Next.js", "React 19", "Tailwind CSS", "GraphQL"],
+    toolsAndInfra: ["Stripe", "PostgreSQL", "Redis", "Cloudflare CDN"],
+    imageUrl: "/images/projects/Projects (4).png",
+    accentHex: "#EC4899",
     mockupTheme: {
       badge: "Nexus Commerce v3.0 · Edge Storefront",
-      heroHeadline: "Zero-Latency Global Shopping Experience",
-      subtext: "Luxury consumer experience powered by edge caching, dynamic inventory sync, and one-tap checkout.",
+      heroHeadline: "Instantaneous Global Commerce Without Compromise",
+      subtext: "Zero-lag cart interactions and multi-currency settlement at edge speed.",
       sections: [
         {
-          title: "Product Collection Catalog",
-          items: ["Item: Obsidian Minimalist Watch · $320", "Item: Titanium Ergonomic Keyboard · $450", "Item: Matte Ceramic Audio Monitors · $890"]
-        },
-        {
-          title: "Global Inventory Synchronization",
-          items: ["Warehouse Tokyo: 42 Units in stock", "Warehouse Berlin: 110 Units in stock", "Warehouse NYC: 85 Units in stock"]
-        },
-        {
-          title: "Checkout & Conversion KPIs",
-          items: ["Average Order Value (AOV): $412.50", "Cart Abandonment Rate: 18.2% (-34%)", "Stripe ApplePay / GooglePay: 1-Click Fast Checkout"]
+          title: "Edge Inventory",
+          items: ["US-East: 12ms", "EU-Central: 18ms", "AP-Southeast: 15ms"]
         }
       ]
     }
   },
   {
-    id: "prism-design-system",
-    title: "Prism UI Motion System",
-    subtitle: "Enterprise Accessible Component & Motion Tokens",
-    category: "Creative / 3D",
-    summary: "A production design system crafted for complex data surfaces with built-in accessibility and physics-based tokens.",
-    description: "Prism delivers 85+ production-tested components with strict keyboard navigation, WCAG 2.2 AAA color compliance, and adaptive motion tokens that gracefully adjust between high-framerate screens and reduced-motion modes.",
-    highlights: [
-      "Zero-runtime CSS variables token architecture compatible with modern Tailwind and CSS-in-JS.",
-      "Built-in automated axe-core accessibility auditing on every component variant.",
-      "Interactive motion documentation playground showcasing spring physics and choreography."
-    ],
-    frontendTech: ["React 19", "Tailwind CSS", "TypeScript", "Radix UI", "GSAP"],
-    backendTech: ["Storybook", "NPM Registry", "GitHub Actions", "Vite"],
-    metrics: "85+ Components · 100% WCAG AAA Compliant",
+    id: "chronos-os",
+    title: "Chronos Spatial OS",
+    category: "Web App",
     year: "2025",
-    liveUrl: "https://example.com/prism",
-    githubUrl: "https://github.com/example/prism-ui",
-    color: "from-cyan-600/20 via-sky-500/20 to-blue-600/20",
-    gradient: "linear-gradient(135deg, #0e7490 0%, #155e75 100%)",
-    accentHex: "#06b6d4",
+    role: "UI & Systems Engineer",
+    hook: "Browser-based spatial window manager with deterministic physics, tiling, and virtual workspaces.",
+    problem: "Remote engineering teams needed a unified browser workspace that felt as responsive as a native tiling window manager without installing desktop software.",
+    solution: [
+      "Built a custom Z-index window stack with snap-to-grid tiling and momentum drag physics.",
+      "Implemented persistent workspace state synced to local IndexedDB.",
+      "Added keyboard-first shortcuts for instant window switching and split-pane layouts."
+    ],
+    results: [
+      "60fps window drag and resize performance across 12+ open panes.",
+      "Sub-50ms workspace state restoration on reload.",
+      "Featured in 2x frontend design engineering showcases."
+    ],
+    languagesAndFrameworks: ["TypeScript", "React", "GSAP", "Tailwind CSS"],
+    toolsAndInfra: ["IndexedDB", "WebSockets", "Vite", "Playwright"],
+    imageUrl: "/images/projects/Projects (5).png",
+    accentHex: "#10B981",
     mockupTheme: {
-      badge: "Prism Tokens v1.8 · AAA Accessible",
-      heroHeadline: "Mathematical Consistency For Design Engineering",
-      subtext: "Harmonious typographic ratios, fluid spacing scales, and accessible contrast palettes out of the box.",
+      badge: "Chronos OS · Spatial Windowing",
+      heroHeadline: "Native-Grade Window Management in the Browser",
+      subtext: "Deterministic tiling, momentum physics, and instant workspace switching.",
       sections: [
         {
-          title: "Component Token Explorer",
-          items: ["Token: --radius-card (16px / 1rem)", "Token: --motion-spring (350stiffness / 28damping)", "Token: --focus-ring (2px solid #6366f1)"]
-        },
-        {
-          title: "Accessibility Verification Matrix",
-          items: ["Color Contrast: 7.8:1 (Surpasses AAA)", "Full Keyboard Tab Index Navigation", "Screen Reader ARIA Live Announcements"]
-        },
-        {
-          title: "Living Component Preview",
-          items: ["Interactive Slider, Tooltip & Popover", "Fluid Dynamic Dock & Modal Triggers", "Staggered Animated Dropdowns"]
+          title: "Active Workspaces",
+          items: ["Workspace 01: Code & Terminal", "Workspace 02: Telemetry", "Workspace 03: Docs"]
         }
       ]
     }
   },
   {
     id: "vortex-protocol",
-    title: "Vortex Analytics Hub",
-    subtitle: "Multi-Chain Liquidity Routing & Arbitrage Monitor",
-    category: "Full Stack",
-    summary: "Visual analytics platform tracking cross-chain DEX liquidity depth, slippage matrices, and MEV transactions.",
-    description: "Vortex synthesizes complex on-chain mempool data into an intuitive dark cockpit interface. Financial analysts and quantitative traders leverage its sub-second live order book charts and automated routing simulations.",
-    highlights: [
-      "Custom WebSockets aggregator unifying feeds from 14 distinct blockchain networks.",
-      "High-density data tables with virtualized scrolling rendering 100k transactions smoothly.",
-      "Custom dark cosmic theme engineered to minimize eye strain during extended trading sessions."
-    ],
-    frontendTech: ["React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Zustand"],
-    backendTech: ["Node.js", "Redis", "Ethers.js", "PostgreSQL", "TimescaleDB"],
-    metrics: "14 Chains Monitored · $1.2B Simulated Volume",
+    title: "Vortex Liquidity",
+    category: "Web App",
     year: "2026",
-    liveUrl: "https://example.com/vortex",
-    githubUrl: "https://github.com/example/vortex-protocol",
-    color: "from-violet-600/20 via-purple-500/20 to-fuchsia-600/20",
-    gradient: "linear-gradient(135deg, #3b0764 0%, #1e1b4b 100%)",
-    accentHex: "#a855f7",
+    role: "Full-Stack Developer",
+    hook: "Multi-chain liquidity aggregator and real-time swap routing simulator with slippage telemetry.",
+    problem: "DeFi traders lacked transparent pre-trade routing simulations showing exact gas, slippage, and MEV protection across fragmented liquidity pools.",
+    solution: [
+      "Built a multi-hop pathfinding simulator comparing 14 networks in real time.",
+      "Integrated private RPC routing telemetry to visualize MEV sandwich protection.",
+      "Designed a high-contrast, scannable execution summary with instant quote refreshes."
+    ],
+    results: [
+      "0.8s average quote refresh across 14 supported networks.",
+      "Saved users an average of 0.18% slippage per split-route swap.",
+      "Zero failed quote renders under simulated high-load stress tests."
+    ],
+    languagesAndFrameworks: ["TypeScript", "React 19", "Next.js", "Tailwind CSS", "Go"],
+    toolsAndInfra: ["PostgreSQL", "Redis", "Docker", "Vercel"],
+    imageUrl: "/images/projects/Projects (6).png",
+    accentHex: "#8B5CF6",
     mockupTheme: {
-      badge: "Vortex DEX Feed · Block Time 0.8s",
+      badge: "Vortex DEX Feed · 0.8s Refresh",
       heroHeadline: "Real-Time Multi-Chain Liquidity & Execution Telemetry",
-      subtext: "Track liquidity pools, optimize swap slippage, and monitor mempool transactions across 14 networks.",
+      subtext: "Optimize swap slippage and inspect split-route execution across 14 networks.",
       sections: [
         {
-          title: "Live Liquidity Pools & Yield",
-          items: ["ETH/USDC: $420M Depth (Fee 0.05%)", "SOL/USDC: $210M Depth (Fee 0.04%)", "BTC/USDT: $890M Depth (Fee 0.02%)"]
-        },
+          title: "Routing Simulation",
+          items: ["Optimal Path: 3 Splits", "Expected Slippage: 0.012%", "MEV Protection: Active"]
+        }
+      ]
+    }
+  },
+  {
+    id: "prism-analytics",
+    title: "Prism Telemetry",
+    category: "Developer Tool",
+    year: "2026",
+    role: "Systems & Frontend Engineer",
+    hook: "Distributed tracing and edge log aggregation dashboard with virtual-scrolled flamegraphs.",
+    problem: "Engineering teams debugging edge workers struggled with slow log viewers that froze when filtering hundreds of thousands of structured JSON events.",
+    solution: [
+      "Built a virtual-scrolled log viewer capable of rendering 500k+ live events smoothly.",
+      "Integrated OpenTelemetry trace correlation with interactive p50/p95/p99 breakdowns.",
+      "Optimized query filtering with debounced worker-thread indexing."
+    ],
+    results: [
+      "1.2M events/sec ingestion capacity with < 15ms query latency.",
+      "Zero UI freezes when inspecting 500k+ buffered log lines.",
+      "8.4x Zstd compression ratio on archived trace payloads."
+    ],
+    languagesAndFrameworks: ["TypeScript", "React 19", "Tailwind CSS", "Go"],
+    toolsAndInfra: ["ClickHouse", "Redis", "Cloudflare Workers", "OpenTelemetry"],
+    imageUrl: "/images/projects/Projects (7).png",
+    accentHex: "#0EA5E9",
+    mockupTheme: {
+      badge: "Prism Edge Telemetry · 99.99% Uptime",
+      heroHeadline: "Real-Time Distributed Tracing & Edge Observability",
+      subtext: "Inspect every request lifecycle and isolate p99 bottlenecks without sampling loss.",
+      sections: [
         {
-          title: "Routing Simulation Results",
-          items: ["Trade Size: $500,000 · Optimal Path: 3 Splits", "Expected Slippage: 0.012% ($60)", "Gas Cost Saved: $148.20"]
-        },
-        {
-          title: "Mempool MEV Defense Monitor",
-          items: ["Private RPC Route: Active (Flashbots)", "Sandwich Attack Protection: 100%", "Transaction Confirmation: Instant (Block #1984210)"]
+          title: "Global PoP Latency",
+          items: ["SIN: 11ms p95", "NRT: 14ms p95", "FRA: 18ms p95"]
         }
       ]
     }
   }
 ];
-
-export const CATEGORIES = ["All", "Full Stack", "Web3 / AI", "Creative / 3D", "Systems"] as const;

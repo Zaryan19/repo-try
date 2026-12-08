@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<number>(0);
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   const toolsScrollRef = useRef<HTMLDivElement | null>(null);
 
   const scrollTools = (direction: 'left' | 'right') => {
@@ -50,46 +49,21 @@ export const Skills: React.FC = () => {
           {SKILLS_DATA[activeCategory].description}
         </p>
 
-        {/* Skill Pills Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-          {SKILLS_DATA[activeCategory].skills.map((skill, idx) => {
-            const isHovered = hoveredSkill === skill.name;
-            return (
-              <div
-                key={idx}
-                onMouseEnter={() => setHoveredSkill(skill.name)}
-                onMouseLeave={() => setHoveredSkill(null)}
-                className="cursor-can-hover group relative p-4 rounded-2xl bg-surface border border-border/80 hover:border-border-hover transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 [&>*]:pointer-events-none"
-                style={{
-                  boxShadow: isHovered && skill.badgeColor
-                    ? `0 10px 30px -10px ${skill.badgeColor}40`
-                    : undefined,
-                }}
-              >
-                {/* Ambient glow highlight */}
-                <div
-                  className="absolute -right-8 -top-8 w-24 h-24 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blur-xl pointer-events-none"
-                  style={{ backgroundColor: skill.badgeColor || '#6366f1' }}
-                />
-
-                <div className="flex items-center justify-between mb-3 pointer-events-none">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full pointer-events-none"
-                    style={{ backgroundColor: skill.badgeColor || '#6366f1' }}
-                  />
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors pointer-events-none">
-                    {skill.level}
-                  </span>
-                </div>
-
-                <div className="pointer-events-none">
-                  <h4 className="font-semibold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors pointer-events-none">
-                    {skill.name}
-                  </h4>
-                </div>
-              </div>
-            );
-          })}
+        {/* Minimal Skill Items Grid: Logo + Name only */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
+          {SKILLS_DATA[activeCategory].skills.map((skill, idx) => (
+            <div key={idx} className="flex items-center gap-3">
+              <img
+                src={skill.logo}
+                alt={skill.name}
+                loading="lazy"
+                className="w-9 h-9 object-contain shrink-0"
+              />
+              <span className="text-sm sm:text-base font-medium text-[#111111]">
+                {skill.name}
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Scrollable Core Tools Bar with Left/Right Buttons */}

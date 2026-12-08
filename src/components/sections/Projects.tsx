@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PROJECTS_DATA, CATEGORIES, type Project } from '@/data/projects';
+import { PROJECTS_DATA, type Project } from '@/data/projects';
 import { MockupView } from '@/components/ui/MockupView';
 import { ProjectModal } from '@/components/sections/ProjectModal';
 import { FolderGit2, ArrowUpRight } from 'lucide-react';
@@ -8,6 +8,8 @@ import { FolderGit2, ArrowUpRight } from 'lucide-react';
 export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const categories = ['All', ...Array.from(new Set(PROJECTS_DATA.map((p) => p.category)))];
 
   const filteredProjects = activeCategory === 'All'
     ? PROJECTS_DATA
@@ -34,7 +36,7 @@ export const Projects: React.FC = () => {
 
         {/* Category Filter Pills with animated layoutId indicator */}
         <div className="flex flex-wrap items-center gap-2 mb-12 pb-2">
-          {CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
@@ -134,9 +136,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
             <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
               {project.category} · {project.year}
             </span>
-            <span className="text-[11px] font-mono text-emerald-400 font-semibold">
-              {project.metrics.split('·')[0]}
-            </span>
           </div>
 
           <h3
@@ -148,14 +147,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
           </h3>
 
           <p className="text-xs md:text-sm text-muted-foreground leading-relaxed mt-2 line-clamp-2">
-            {project.summary}
+            {project.hook}
           </p>
         </div>
 
         {/* Tech Stack Pills & Action Button */}
         <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
-            {project.frontendTech.slice(0, 3).map((tech, i) => (
+            {project.languagesAndFrameworks.slice(0, 4).map((tech, i) => (
               <span
                 key={i}
                 className="px-2 py-0.5 rounded-md bg-surface-elevated border border-border text-[10px] font-mono text-muted-foreground"
@@ -163,9 +162,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
                 {tech}
               </span>
             ))}
-            {project.frontendTech.length > 3 && (
+            {project.languagesAndFrameworks.length + project.toolsAndInfra.length > 4 && (
               <span className="px-1.5 py-0.5 rounded-md bg-surface-elevated text-[10px] font-mono text-subtle-foreground">
-                +{project.frontendTech.length - 3}
+                +{project.languagesAndFrameworks.length + project.toolsAndInfra.length - 4}
               </span>
             )}
           </div>

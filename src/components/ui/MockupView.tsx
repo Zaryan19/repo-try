@@ -30,7 +30,7 @@ export const MockupView: React.FC<MockupViewProps> = ({ project, className = '' 
       </div>
 
       {/* Hero Mockup Section */}
-      <div className="p-6 md:p-8 border-b border-zinc-800/60 relative overflow-hidden" style={{ background: project.gradient }}>
+      <div className="p-6 md:p-8 border-b border-zinc-800/60 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${project.accentHex}cc 0%, #111111 100%)` }}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-black/60 pointer-events-none" />
         
         <div className="relative z-10 max-w-xl">
@@ -135,7 +135,7 @@ export const MockupView: React.FC<MockupViewProps> = ({ project, className = '' 
           </div>
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="p-3 rounded-lg bg-zinc-950/60 border border-zinc-800/80">
-              <div className="text-base md:text-lg font-bold text-white font-mono">{project.metrics.split('·')[0] || "99.9%"}</div>
+              <div className="text-base md:text-lg font-bold text-white font-mono">{project.results[0]?.split(' ')[0] || "99.9%"}</div>
               <div className="text-[10px] text-zinc-400 mt-0.5">Throughput</div>
             </div>
             <div className="p-3 rounded-lg bg-zinc-950/60 border border-zinc-800/80">

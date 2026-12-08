@@ -88,9 +88,7 @@ export interface SkillCategory {
   description: string;
   skills: {
     name: string;
-    level: string;
-    badgeColor?: string;
-    icon?: string;
+    logo: string;
   }[];
 }
 
@@ -99,40 +97,39 @@ export const SKILLS_DATA: SkillCategory[] = [
     title: "Frontend Craft & Motion",
     description: "Creating tactile, buttery 60fps web applications with high visual precision.",
     skills: [
-      { name: "TypeScript", level: "Expert", badgeColor: "#3178C6" },
-      { name: "React 19 / Next.js", level: "Expert", badgeColor: "#61DAFB" },
-      { name: "Tailwind CSS", level: "Expert", badgeColor: "#06B6D4" },
-      { name: "GSAP & ScrollTrigger", level: "Advanced", badgeColor: "#0AE448" },
-      { name: "Framer Motion", level: "Advanced", badgeColor: "#FF0055" },
-      { name: "Lenis Smooth Scroll", level: "Advanced", badgeColor: "#FFFFFF" },
-      { name: "WebGL / Canvas 2D", level: "Proficient", badgeColor: "#990000" },
-      { name: "Web Components", level: "Proficient", badgeColor: "#E34F26" }
+      { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+      { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
+      { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+      { name: "GSAP", logo: "https://cdn.simpleicons.org/greensock/0AE448" },
+      { name: "Framer Motion", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg" }
     ]
   },
   {
     title: "Backend, Data & Cloud",
     description: "Resilient microservices, edge computing, streaming pipelines, and ACID databases.",
     skills: [
-      { name: "Node.js / Bun", level: "Expert", badgeColor: "#339933" },
-      { name: "Go (Golang)", level: "Advanced", badgeColor: "#00ADD8" },
-      { name: "PostgreSQL & Prisma", level: "Expert", badgeColor: "#4169E1" },
-      { name: "Redis & KV Caches", level: "Advanced", badgeColor: "#DC382D" },
-      { name: "GraphQL & REST", level: "Expert", badgeColor: "#E10098" },
-      { name: "Cloudflare Workers", level: "Advanced", badgeColor: "#F38020" },
-      { name: "Docker & Kubernetes", level: "Proficient", badgeColor: "#2496ED" },
-      { name: "CI/CD & GitHub Actions", level: "Advanced", badgeColor: "#2088FF" }
+      { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+      { name: "Bun", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg" },
+      { name: "Go", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" },
+      { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+      { name: "Prisma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" },
+      { name: "Redis", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" },
+      { name: "GraphQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg" },
+      { name: "Cloudflare Workers", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" },
+      { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+      { name: "Kubernetes", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" },
+      { name: "GitHub Actions", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" }
     ]
   },
   {
     title: "Architecture & Tooling",
     description: "System design, testing discipline, observability, and anti-fragile workflows.",
     skills: [
-      { name: "Vite & Turborepo", level: "Expert", badgeColor: "#646CFF" },
-      { name: "Vitest & Playwright", level: "Advanced", badgeColor: "#2EAD33" },
-      { name: "Design Systems & Tokens", level: "Expert", badgeColor: "#F24E1E" },
-      { name: "Accessibility (WCAG 2.2)", level: "Expert", badgeColor: "#10B981" },
-      { name: "Micro-Frontends", level: "Advanced", badgeColor: "#8B5CF6" },
-      { name: "Edge Caching / CDN", level: "Advanced", badgeColor: "#F59E0B" }
+      { name: "Vite", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
+      { name: "Turborepo", logo: "https://cdn.simpleicons.org/turborepo/EF4444" },
+      { name: "Vitest", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitest/vitest-original.svg" },
+      { name: "Playwright", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" }
     ]
   }
 ];
