@@ -16,6 +16,9 @@ export interface PersonalConfig {
     line3: string;
   };
   email: string;
+  whatsappDisplay: string;
+  whatsappNumber: string;
+  whatsappPrefillMessage: string;
   socials: {
     github: string;
     linkedin: string;
@@ -50,20 +53,23 @@ export const PERSONAL_CONFIG: PersonalConfig = {
   ],
   headline: "Crafting digital experiences where resilient engineering meets fluid motion.",
   bio: "Specializing in zero-compromise web applications, GPU-accelerated micro-interactions, and robust distributed backends. Obsessed with sub-millisecond response times, tactile feedback, and accessible craft.",
-  statusText: "✦ Available for New Opportunities",
-  location: "Indonesia",
+  statusText: "Available for New Opportunities",
+  location: "Kab. Sidoarjo",
   // Editorial Portrait Cutout: Drop your cutout image at public/portrait.png to replace
   heroPortrait: "/potrait.png",
   heroRoleLines: ["Full-Stack &", "Creative Developer"],
   locationDisplay: {
     line1: "Located",
     line2: "In",
-    line3: "Surabaya",
+    line3: "Kab. Sidoarjo",
   },
-  email: "hello@anon.dev",
+  email: "zaryanugraha@gmail.com",
+  whatsappDisplay: "+62 819-4402-4734",
+  whatsappNumber: "6281944024734",
+  whatsappPrefillMessage: "Hi, I found your portfolio and would like to discuss a potential opportunity with you.",
   socials: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    github: "https://github.com/Zaryan19",
+    linkedin: "https://www.linkedin.com/in/zaryan-nugraha-107759319?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     x: "https://x.com",
     discord: "https://discord.com",
   },
