@@ -172,7 +172,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <div className="p-5 rounded-2xl bg-white border border-[#E2DDD2] space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#111111]">
                   <Layers className="w-3.5 h-3.5" />
-                  <span>Languages & Frameworks</span>
+                  <span>Core Stack & Concepts</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {project.languagesAndFrameworks.map((tech, idx) => (

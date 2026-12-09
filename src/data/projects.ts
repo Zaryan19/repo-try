@@ -25,39 +25,51 @@ export interface Project {
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: "hyperstream-analytics",
-    title: "HyperStream Telemetry",
-    category: "SaaS Platform",
-    year: "2026",
-    role: "Lead Full-Stack Developer",
-    hook: "Zero-latency financial telemetry & live orderbook streaming platform handling 100k+ ticks/sec.",
-    problem: "Legacy financial dashboards suffered from severe DOM thrashing and dropped frames when rendering high-frequency WebSocket orderbook updates, causing traders to miss execution windows.",
+    id: "railway-network-simulation",
+    title: "Simulasi & Infrastruktur Jaringan Stasiun Kereta Api",
+    category: "Network Engineering",
+    year: "2025",
+    role: "Network Designer & Infrastructure Engineer (Proyek Kelompok)",
+    hook: "Perancangan topologi jaringan enterprise, subnetting antar-divisi, serta instalasi fisik kabel jaringan untuk lingkungan operasional stasiun kereta api.",
+    problem: "Lingkungan stasiun kereta api memiliki berbagai unit operasional—seperti loket tiket, administrasi, keamanan, dan ruang server—yang membutuhkan komunikasi jaringan stabil dan tersegmentasi. Tantangannya adalah mencegah konflik IP maupun kepadatan broadcast traffic antar-divisi, sekaligus memastikan standar instalasi kabel fisik berjalan tanpa gangguan konektivitas.",
     solution: [
-      "Offloaded binary WebSocket decoding to dedicated Web Workers to keep the main UI thread completely unblocked.",
-      "Built an adaptive Canvas 2D rendering layer with viewport culling for 60fps depth charts.",
-      "Implemented lock-free ring buffers in React state to batch high-frequency updates cleanly."
+      "Merancang topologi jaringan multi-divisi secara terstruktur di Cisco Packet Tracer yang menghubungkan router, switch, server lokal, dan end-device tiap unit kerja.",
+      "Menerapkan skema pengalamatan IP dan subnetting yang efisien untuk memisahkan jalur komunikasi tiap divisi namun tetap terhubung melalui konfigurasi routing dan switching.",
+      "Mengonfigurasi layanan DNS server internal agar akses ke layanan maupun perangkat jaringan lokal dapat berjalan menggunakan nama domain secara optimal.",
+      "Melakukan instalasi lapisan fisik secara langsung, meliputi crimping kabel RJ45 serta pengujian dan troubleshooting konektivitas jaringan secara menyeluruh."
     ],
     results: [
-      "1.8ms average render frame time at 100k+ ticks/second.",
-      "0% dropped frames during peak market volatility.",
-      "48% reduction in client memory footprint compared to SVG-based charts."
+      "Mencapai tingkat keberhasilan pengiriman paket 100% antar seluruh divisi dalam pengujian konektivitas (ICMP ping) dan resolusi DNS pada simulasi.",
+      "Meminimalkan risiko broadcast storm dan tabrakan IP melalui segmentasi jaringan yang terisolasi rapi per divisi.",
+      "Memastikan seluruh kabel jaringan RJ45 hasil crimping berfungsi normal tanpa error pinout maupun packet loss saat pengujian fisik."
     ],
-    languagesAndFrameworks: ["TypeScript", "React 19", "Next.js", "Tailwind CSS", "Node.js"],
-    toolsAndInfra: ["Web Workers", "Canvas 2D", "Redis", "TimescaleDB", "Docker"],
+    languagesAndFrameworks: [
+      "IP Addressing & Subnetting",
+      "Routing & Switching",
+      "DNS Configuration",
+      "Network Segmentation",
+      "Network Troubleshooting"
+    ],
+    toolsAndInfra: [
+      "Cisco Packet Tracer",
+      "Router & Switch",
+      "Local Server",
+      "RJ45 Crimping & Cable Tester"
+    ],
     imageUrl: "/images/projects/Projects (1).png",
     accentHex: "#111111",
     mockupTheme: {
-      badge: "HyperStream v4.2 · Real-time Engine",
-      heroHeadline: "Sub-Millisecond Market Intelligence at Global Scale",
-      subtext: "Monitor high-frequency liquidity pools, tick velocity, and automated execution pipelines in one unified cockpit.",
+      badge: "Cisco Packet Tracer · Multi-Division Topology",
+      heroHeadline: "Simulasi & Infrastruktur Jaringan Stasiun Kereta Api",
+      subtext: "Segmentasi jaringan antar-divisi, konfigurasi DNS internal, dan instalasi fisik RJ45.",
       sections: [
         {
-          title: "Live Orderbook Matrix",
-          items: ["BTC/USD · 64,210.50 (+1.42%)", "ETH/USD · 3,412.80 (+2.18%)", "SOL/USD · 148.90 (+5.64%)"]
+          title: "Topologi & Routing",
+          items: ["Router & Switch Multi-Divisi", "IP Addressing & Subnetting", "Internal DNS Server"]
         },
         {
-          title: "Throughput Telemetry",
-          items: ["Ingestion: 142,800 msg/sec", "p99 Latency: 1.82ms", "Active Nodes: 24 Global PoPs"]
+          title: "Pengujian Konektivitas",
+          items: ["ICMP Ping: 100% Success", "RJ45 Crimping & Cable Tester: Pass"]
         }
       ]
     }
