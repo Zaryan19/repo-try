@@ -28,15 +28,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, onClose]);
 
-  // Lock body scroll when open
+  // Lock body & html scroll when open
   useEffect(() => {
     if (project) {
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [project]);
 
@@ -44,7 +47,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
+      <div
+        data-lenis-prevent
+        className="fixed inset-0 z-50 flex items-center justify-center pt-20 sm:pt-24 pb-6 px-4 sm:px-6 md:px-10 overscroll-contain"
+      >
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -60,17 +66,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-4xl max-h-[90vh] bg-[#F5F2EB] border border-[#E2DDD2] rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10"
+          className="relative w-full max-w-4xl max-h-[calc(100vh-7.5rem)] bg-[#F5F2EB] border border-[#E2DDD2] rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10"
         >
           {/* 1. Modal Header */}
           <div className="flex items-start justify-between gap-4 px-6 sm:px-8 py-5 border-b border-[#E2DDD2] bg-white sticky top-0 z-20">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#57534E]">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#F5F2EB] border border-[#E2DDD2] text-[#111111] font-medium">
-                  {project.category} • {project.year}
-                </span>
+                <span>{project.category} • {project.year}</span>
                 {project.role && (
-                  <span className="text-[#57534E]">Role: {project.role}</span>
+                  <>
+                    <span>—</span>
+                    <span>Role: {project.role}</span>
+                  </>
                 )}
               </div>
               <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#111111] tracking-tight">
@@ -97,11 +104,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8"
           >
             {/* 2. Scrollable Website Preview Banner */}
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#8C827A]">
-                <span>Interactive Preview</span>
-                <span>Scroll to inspect</span>
-              </div>
+            <div>
               <div
                 data-lenis-prevent
                 className="h-[340px] sm:h-[420px] overflow-y-auto rounded-2xl border border-[#E2DDD2] bg-white shadow-inner"

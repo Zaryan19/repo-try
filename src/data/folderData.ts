@@ -8,11 +8,8 @@ export interface FolderItem {
   count: number;
   accent: string; // subtle tint on folder tab & active count
   images: string[]; // 3–4 thumbnail URLs, front-to-back order
+  galleryImages?: string[]; // full list of images shown in the tab gallery
 }
-
-// Placeholder 16:10 thumbnails – swap with real <img src> paths in /public/
-const placeholder = (bg: string, label: string) =>
-  `https://placehold.co/320x200/${bg}/111111?text=${encodeURIComponent(label)}`;
 
 export const FOLDERS: FolderItem[] = [
   {
@@ -33,10 +30,18 @@ export const FOLDERS: FolderItem[] = [
     count: 6,
     accent: '#4F46E5',
     images: [
-      placeholder('E2DDD2', 'Cert 01'),
-      placeholder('E8E3D9', 'Cert 02'),
-      placeholder('D8D2C5', 'Cert 03'),
-      placeholder('E2DDD2', 'Cert 04'),
+      '/images/certificates/Sertifikat (4).png',
+      '/images/certificates/Sertifikat (5).png',
+      '/images/certificates/Sertifikat (6).png',
+      '/images/certificates/Sertifikat (1).png',
+    ],
+    galleryImages: [
+      '/images/certificates/Sertifikat (4).png',
+      '/images/certificates/Sertifikat (5).png',
+      '/images/certificates/Sertifikat (6).png',
+      '/images/certificates/Sertifikat (1).png',
+      '/images/certificates/Sertifikat (1).jpg',
+      '/images/certificates/Sertifikat (3).jpg',
     ],
   },
 ];

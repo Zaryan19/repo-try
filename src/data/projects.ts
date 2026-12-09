@@ -26,35 +26,32 @@ export interface Project {
 export const PROJECTS_DATA: Project[] = [
   {
     id: "railway-network-simulation",
-    title: "Simulasi & Infrastruktur Jaringan Stasiun Kereta Api",
+    title: "Simulasi Jaringan Komputer Stasiun Kereta Api",
     category: "Network Engineering",
     year: "2025",
-    role: "Network Designer & Infrastructure Engineer (Proyek Kelompok)",
-    hook: "Perancangan topologi jaringan enterprise, subnetting antar-divisi, serta instalasi fisik kabel jaringan untuk lingkungan operasional stasiun kereta api.",
-    problem: "Lingkungan stasiun kereta api memiliki berbagai unit operasional—seperti loket tiket, administrasi, keamanan, dan ruang server—yang membutuhkan komunikasi jaringan stabil dan tersegmentasi. Tantangannya adalah mencegah konflik IP maupun kepadatan broadcast traffic antar-divisi, sekaligus memastikan standar instalasi kabel fisik berjalan tanpa gangguan konektivitas.",
+    role: "Network Designer (Proyek Kelompok)",
+    hook: "Perancangan dan simulasi topologi jaringan komputer antar-divisi untuk lingkungan stasiun kereta api menggunakan Cisco Packet Tracer.",
+    problem: "Lingkungan operasional stasiun kereta api melibatkan berbagai divisi yang membutuhkan komunikasi data antar-perangkat dan antar-divisi secara terstruktur. Diperlukan perancangan topologi logis, skema pengalamatan IP, serta layanan DNS yang tepat dalam simulasi agar lalu lintas jaringan berjalan optimal tanpa konflik alamat.",
     solution: [
-      "Merancang topologi jaringan multi-divisi secara terstruktur di Cisco Packet Tracer yang menghubungkan router, switch, server lokal, dan end-device tiap unit kerja.",
-      "Menerapkan skema pengalamatan IP dan subnetting yang efisien untuk memisahkan jalur komunikasi tiap divisi namun tetap terhubung melalui konfigurasi routing dan switching.",
-      "Mengonfigurasi layanan DNS server internal agar akses ke layanan maupun perangkat jaringan lokal dapat berjalan menggunakan nama domain secara optimal.",
-      "Melakukan instalasi lapisan fisik secara langsung, meliputi crimping kabel RJ45 serta pengujian dan troubleshooting konektivitas jaringan secara menyeluruh."
+      "Merancang topologi jaringan multi-divisi pada Cisco Packet Tracer yang mencakup router, switch, server, dan end-device tiap divisi.",
+      "Menerapkan pengalamatan IP, subnetting, serta konfigurasi routing dan switching untuk menghubungkan komunikasi antar-divisi.",
+      "Mengonfigurasi layanan DNS agar perangkat dan layanan internal di dalam simulasi dapat diakses secara optimal.",
+      "Melakukan pengujian konektivitas dan troubleshooting jaringan dasar pada simulasi, disertai praktik instalasi jaringan dasar berupa crimping kabel RJ45."
     ],
     results: [
-      "Mencapai tingkat keberhasilan pengiriman paket 100% antar seluruh divisi dalam pengujian konektivitas (ICMP ping) dan resolusi DNS pada simulasi.",
-      "Meminimalkan risiko broadcast storm dan tabrakan IP melalui segmentasi jaringan yang terisolasi rapi per divisi.",
-      "Memastikan seluruh kabel jaringan RJ45 hasil crimping berfungsi normal tanpa error pinout maupun packet loss saat pengujian fisik."
+      "Seluruh perangkat dan divisi dalam simulasi berhasil saling terhubung dengan pengujian konektivitas dan resolusi DNS yang berjalan optimal.",
+      "Terbentuknya segmentasi jaringan antar-divisi yang rapi melalui penerapan subnetting dan tabel routing yang sesuai.",
+      "Memperoleh pengalaman praktis dalam instalasi fisik dasar berupa crimping kabel RJ45 dan verifikasi koneksi jaringan."
     ],
     languagesAndFrameworks: [
       "IP Addressing & Subnetting",
       "Routing & Switching",
       "DNS Configuration",
-      "Network Segmentation",
-      "Network Troubleshooting"
+      "Segmentasi Jaringan",
+      "Troubleshooting Jaringan"
     ],
     toolsAndInfra: [
-      "Cisco Packet Tracer",
-      "Router & Switch",
-      "Local Server",
-      "RJ45 Crimping & Cable Tester"
+      "Cisco Packet Tracer"
     ],
     imageUrl: "/images/projects/Projects (1).png",
     accentHex: "#111111",
@@ -75,205 +72,283 @@ export const PROJECTS_DATA: Project[] = [
     }
   },
   {
-    id: "aura-ai-workspace",
-    title: "Aura Neural Canvas",
-    category: "Web App",
-    year: "2026",
-    role: "Frontend & Motion Engineer",
-    hook: "Spatial node-graph AI workflow builder with infinite 60fps pan/zoom and instant prompt chaining.",
-    problem: "Prompt engineering teams struggled to manage complex multi-step LLM pipelines inside linear chat interfaces, losing visibility into branching context and token costs.",
+    id: "takjil-finder-uiux",
+    title: "Takjil Finder — Mobile App UI/UX",
+    category: "UI/UX Design",
+    year: "2025",
+    role: "UI/UX Designer (Proyek UAS)",
+    hook: "Perancangan antarmuka dan pengalaman pengguna aplikasi mobile untuk membantu pengguna menemukan masjid serta informasi pembagian takjil selama bulan Ramadan.",
+    problem: "Selama bulan Ramadan, masyarakat sering kesulitan mengetahui lokasi masjid terdekat yang menyediakan pembagian takjil beserta informasi detailnya secara cepat. Dibutuhkan rancangan aplikasi mobile yang memiliki alur navigasi sederhana, pencarian yang praktis, dan penyajian informasi yang jelas agar mudah digunakan oleh berbagai kalangan.",
     solution: [
-      "Engineered a hardware-accelerated spatial canvas supporting 500+ connected nodes with smooth zoom.",
-      "Built real-time streaming SSE token pipes with automatic DAG cycle detection.",
-      "Designed tactile spring-physics node snapping and keyboard-first command palettes."
+      "Menyusun User Flow dan Design System yang konsisten di Figma untuk menjaga keseragaman komponen visual, tipografi, dan hierarki informasi.",
+      "Merancang alur lengkap mulai dari Authentication (Splash/Flash Screen, Login, Register), Home Page, hingga fitur Explore dengan Search dan Filter.",
+      "Mendesain halaman Detail Informasi Masjid yang terintegrasi dengan alur navigasi Google Maps, kontak WhatsApp, sistem ulasan (review), serta fitur Favorit Masjid.",
+      "Melengkapi pengalaman pengguna dengan halaman Notifikasi, Manajemen Profil Pengguna, Pengaturan Akun, About Us, serta interactive prototyping untuk simulasi alur penggunaan."
     ],
     results: [
-      "3.2x faster prompt iteration cycles across beta engineering teams.",
-      "12ms average canvas interaction latency with 400+ active nodes.",
-      "99.4% Lighthouse Performance score on desktop."
+      "Menghasilkan prototipe interaktif end-to-end dengan cakupan 10+ alur halaman utama yang siap diuji coba dan dikembangkan lebih lanjut.",
+      "Menciptakan alur pencarian dan akses detail lokasi masjid yang ringkas untuk meminimalkan jumlah langkah pengguna saat mencari informasi takjil.",
+      "Membangun Design System yang terstruktur sehingga komponen antarmuka mudah digunakan kembali dan konsisten di seluruh layar."
     ],
-    languagesAndFrameworks: ["TypeScript", "React 19", "GSAP", "Tailwind CSS", "Python"],
-    toolsAndInfra: ["FastAPI", "PostgreSQL", "Cloudflare Workers", "OpenTelemetry"],
+    languagesAndFrameworks: [
+      "User Interface Design",
+      "User Experience Design",
+      "Prototyping",
+      "User Flow",
+      "Design System"
+    ],
+    toolsAndInfra: [
+      "Figma"
+    ],
     imageUrl: "/images/projects/Projects (2).png",
     accentHex: "#4F46E5",
     mockupTheme: {
-      badge: "Aura Spatial v2.0 · Multi-Model",
-      heroHeadline: "Orchestrate Autonomous AI Pipelines Visually",
-      subtext: "Chain reasoning models, vector stores, and custom tool calls on an infinite 60fps spatial canvas.",
+      badge: "Figma · Mobile App UI/UX",
+      heroHeadline: "Takjil Finder — Mobile App UI/UX",
+      subtext: "Temukan masjid terdekat dan informasi pembagian takjil selama bulan Ramadan.",
       sections: [
         {
-          title: "Active Workflow Graph",
-          items: ["Input Parser → Vector Retrieval", "Context Synthesis → Reasoning Node", "Structured JSON Output"]
+          title: "Alur Utama",
+          items: ["Authentication & Onboarding", "Explore, Search & Filter Masjid", "Detail Masjid, Maps & Review"]
         }
       ]
     }
   },
   {
-    id: "krypton-synth",
-    title: "Krypton Web Studio",
-    category: "Developer Tool",
-    year: "2025",
-    role: "Creative Technologist",
-    hook: "Browser-native polyphonic synthesizer and AudioWorklet DSP studio with zero-plugin latency.",
-    problem: "Web-based audio tools historically suffered from audio crackling and main-thread jank whenever UI animations ran alongside real-time DSP synthesis.",
+    id: "portal-desa-tambakrigadung",
+    title: "Portal Digital & Layanan Informasi Desa Tambakrigadung",
+    category: "Full-Stack Web App",
+    year: "2026",
+    role: "Full-Stack Developer",
+    hook: "Platform informasi publik satu pintu dan direktori kurasi UMKM warga berbasis RESTful API untuk digitalisasi pelayanan Pemerintah Desa Tambakrigadung.",
+    problem: "Pemerintah Desa Tambakrigadung sebelumnya belum memiliki pusat informasi digital resmi di mesin pencari; kabar kegiatan desa sering tenggelam di grup percakapan warga, dan produk UMKM lokal hanya dikenal saat momen bazar tertentu. Warga maupun instansi luar kesulitan mengakses profil pemerintahan, transparansi anggaran (APBDes), serta kontak resmi pimpinan desa secara cepat.",
     solution: [
-      "Compiled Rust DSP oscillators to WebAssembly running inside dedicated AudioWorklet threads.",
-      "Built a 60fps Canvas 2D oscilloscope and spectrum analyzer decoupled from audio processing.",
-      "Added full Web MIDI API hardware controller mapping with velocity sensitivity."
+      "Merancang arsitektur basis data relasional 18 tabel dan 2 tipe enumerasi menggunakan PostgreSQL (Supabase) dan Prisma ORM, serta membangun RESTful API dengan Express.js.",
+      "Membangun alur kurasi mandiri UMKM di mana warga dapat mendaftar dengan status awal PENDING hingga diverifikasi admin menjadi APPROVED sebelum tampil di direktori publik.",
+      "Menerapkan proteksi endpoint berbasis JWT khusus peran SUPER_ADMIN serta pencatatan riwayat perubahan otomatis (audit logs) untuk menjaga akuntabilitas data.",
+      "Mengintegrasikan Supabase Storage untuk manajemen foto galeri, berita kegiatan desa, dan pengarsipan dokumen PDF transparansi APBDes."
     ],
     results: [
-      "4.1ms audio buffer latency across 32 simultaneous polyphonic voices.",
-      "Zero audio dropouts under heavy UI interaction.",
-      "Adopted by 4,000+ electronic producers for browser-based sketching."
+      "Berhasil mengintegrasikan 18 entitas basis data dan 20+ endpoint RESTful API ke dalam 6 halaman publik serta 14 antarmuka panel kendali admin tanpa hardcoded data.",
+      "Menerapkan validasi unggahan multi-berkas (magic bytes & batas ukuran) serta indeks kueri basis data untuk menjaga keamanan dan kecepatan akses aset media.",
+      "Menyediakan ruang promosi digital 24 jam bagi pelaku UMKM lokal serta arsip digital permanen untuk transparansi APBDes dan dokumentasi kegiatan desa."
     ],
-    languagesAndFrameworks: ["TypeScript", "Rust", "WebAssembly", "Tailwind CSS"],
-    toolsAndInfra: ["AudioWorklet", "Web MIDI API", "IndexedDB", "Vite"],
+    languagesAndFrameworks: [
+      "Node.js",
+      "Express.js",
+      "React.js",
+      "JavaScript (ES6+)",
+      "Tailwind CSS"
+    ],
+    toolsAndInfra: [
+      "PostgreSQL",
+      "Prisma ORM",
+      "Supabase Storage",
+      "JWT",
+      "Multer",
+      "Postman",
+      "Vercel",
+      "Netlify"
+    ],
     imageUrl: "/images/projects/Projects (3).png",
     accentHex: "#D97706",
     mockupTheme: {
-      badge: "Krypton AudioWorklet · 96kHz",
-      heroHeadline: "Modular Algorithmic Synthesis Directly in Browsers",
-      subtext: "Craft rich soundscapes and reactive visualizers with zero plugin installation.",
+      badge: "Portal Desa Tambakrigadung · RESTful API",
+      heroHeadline: "Portal Digital & Layanan Informasi Desa Tambakrigadung",
+      subtext: "Informasi publik satu pintu, transparansi APBDes, dan direktori kurasi UMKM warga.",
       sections: [
         {
-          title: "Oscillator Matrix",
-          items: ["OSC-1: Sawtooth 2x", "OSC-2: FM Square 0.5x", "Filter: 24dB Low-Pass"]
+          title: "Fitur Utama",
+          items: ["Direktori Kurasi UMKM (PENDING → APPROVED)", "Transparansi APBDes (PDF)", "14 Panel Kendali Admin & Audit Logs"]
         }
       ]
     }
   },
   {
-    id: "nexus-commerce",
-    title: "Nexus Headless Engine",
-    category: "SaaS Platform",
-    year: "2026",
-    role: "Lead Frontend Architect",
-    hook: "Sub-second headless e-commerce storefront with optimistic cart state and global edge caching.",
-    problem: "High-traffic direct-to-consumer drops experienced checkout bottlenecks and sluggish page transitions that hurt mobile conversion rates.",
+    id: "internship-portal-system",
+    title: "Sistem Informasi Portal Rekrutmen Magang",
+    category: "Full-Stack Web App",
+    year: "2025",
+    role: "Full-Stack Web Developer (Proyek Kelompok)",
+    hook: "Sistem informasi berbasis web berarsitektur MVC untuk menghubungkan perusahaan penyedia lowongan dengan calon peserta magang secara terstruktur.",
+    problem: "Proses penyebaran informasi lowongan magang serta pengumpulan berkas lamaran sering kali tersebar dan sulit dipantau secara terpusat. Dibutuhkan sistem informasi web yang mampu mengakomodasi kebutuhan tiga peran berbeda—perusahaan yang mengelola lowongan, pelamar yang mendaftar dan mengunggah berkas, serta administrator yang mengawasi aktivitas data dalam satu alur terpadu.",
     solution: [
-      "Architected an edge-cached Next.js storefront with optimistic UI cart and currency switching.",
-      "Implemented distributed inventory locking in Redis to prevent overselling during flash drops.",
-      "Crafted interruptible drawer and product-card transitions tuned for mobile touch."
+      "Menerapkan paradigma Object-Oriented Programming (OOP) dan arsitektur Model-View-Controller (MVC) menggunakan PHP untuk memisahkan logika bisnis, pengolahan data, dan antarmuka pengguna.",
+      "Membangun sistem autentikasi, otorisasi multi-role, dan session management untuk membedakan hak akses antara pelamar magang, pihak perusahaan, dan administrator.",
+      "Mengembangkan fitur manajemen lowongan magang bagi perusahaan, pendaftaran lowongan serta manajemen profil pengguna, hingga dashboard admin untuk pengawasan data.",
+      "Mengimplementasikan form validation dan file upload handling pada basis data MySQL untuk memfasilitasi unggah dokumen CV dan portofolio pelamar secara aman."
     ],
     results: [
-      "0.28s median page load time globally.",
-      "14.8% conversion lift on mobile checkout flows.",
-      "100/100 Core Web Vitals across mobile and desktop."
+      "Menghasilkan aplikasi web rekrutmen magang terintegrasi dengan pemisahan hak akses multi-role yang berjalan sesuai alur pendaftaran hingga pengelolaan data.",
+      "Mewujudkan struktur kode yang modular dan mudah dipelihara melalui penerapan prinsip OOP dan pola arsitektur MVC.",
+      "Memfasilitasi pengelolaan berkas lamaran digital (CV dan portofolio) beserta pemantauan aktivitas pengguna dalam satu basis data MySQL terpusat."
     ],
-    languagesAndFrameworks: ["TypeScript", "Next.js", "React 19", "Tailwind CSS", "GraphQL"],
-    toolsAndInfra: ["Stripe", "PostgreSQL", "Redis", "Cloudflare CDN"],
+    languagesAndFrameworks: [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "OOP & MVC Architecture",
+      "Session Management",
+      "Form Validation",
+      "File Upload Handling"
+    ],
+    toolsAndInfra: [
+      "Visual Studio Code",
+      "phpMyAdmin",
+      "XAMPP"
+    ],
     imageUrl: "/images/projects/Projects (4).png",
     accentHex: "#EC4899",
     mockupTheme: {
-      badge: "Nexus Commerce v3.0 · Edge Storefront",
-      heroHeadline: "Instantaneous Global Commerce Without Compromise",
-      subtext: "Zero-lag cart interactions and multi-currency settlement at edge speed.",
+      badge: "PHP OOP & MVC · MySQL",
+      heroHeadline: "Sistem Informasi Portal Rekrutmen Magang",
+      subtext: "Menghubungkan perusahaan penyedia lowongan dengan calon peserta magang secara terstruktur.",
       sections: [
         {
-          title: "Edge Inventory",
-          items: ["US-East: 12ms", "EU-Central: 18ms", "AP-Southeast: 15ms"]
+          title: "Fitur Multi-Role",
+          items: ["Pelamar: Daftar & Unggah CV", "Perusahaan: Kelola Lowongan", "Admin: Pengawasan Data"]
         }
       ]
     }
   },
   {
-    id: "chronos-os",
-    title: "Chronos Spatial OS",
-    category: "Web App",
+    id: "pawtrack-mobile-app",
+    title: "PawTrack — Pet Care & Health Monitoring App",
+    category: "Mobile App",
     year: "2025",
-    role: "UI & Systems Engineer",
-    hook: "Browser-based spatial window manager with deterministic physics, tiling, and virtual workspaces.",
-    problem: "Remote engineering teams needed a unified browser workspace that felt as responsive as a native tiling window manager without installing desktop software.",
+    role: "Mobile Developer (Proyek Kelompok)",
+    hook: "Aplikasi mobile berbasis Flutter untuk mencatat aktivitas harian, memantau kesehatan hewan peliharaan, dan memberikan rekomendasi perawatan secara real-time.",
+    problem: "Pemilik hewan peliharaan sering kesulitan memantau catatan aktivitas harian, perkembangan berat badan, serta kebutuhan perawatan spesifik sesuai karakteristik hewan secara teratur. Diperlukan aplikasi mobile terpusat dengan sinkronisasi data real-time dan pemisahan hak akses antara pengguna umum dan administrator.",
     solution: [
-      "Built a custom Z-index window stack with snap-to-grid tiling and momentum drag physics.",
-      "Implemented persistent workspace state synced to local IndexedDB.",
-      "Added keyboard-first shortcuts for instant window switching and split-pane layouts."
+      "Membangun aplikasi mobile lintas platform menggunakan Flutter dan Dart dengan pengelolaan state terstruktur menggunakan Riverpod.",
+      "Mengintegrasikan Firebase Authentication, Cloud Firestore, dan Real-Time Database dengan Role-Based Access Control (RBAC) untuk membedakan fitur pengguna dan dashboard administrator.",
+      "Mengembangkan fitur manajemen profil hewan peliharaan, jurnal aktivitas harian, monitoring berat badan dengan visualisasi statistik dan grafik, serta dukungan Dark Mode.",
+      "Menerapkan Rule-Based Recommendation System untuk memberikan saran perawatan yang relevan berdasarkan karakteristik masing-masing hewan peliharaan."
     ],
     results: [
-      "60fps window drag and resize performance across 12+ open panes.",
-      "Sub-50ms workspace state restoration on reload.",
-      "Featured in 2x frontend design engineering showcases."
+      "Menghasilkan aplikasi mobile pemantauan hewan peliharaan dengan sinkronisasi data real-time yang responsif di seluruh perangkat pengguna.",
+      "Menyajikan pemantauan berat badan dan aktivitas harian dalam bentuk visualisasi statistik dan grafik yang mudah dipahami pemilik hewan.",
+      "Mewujudkan pemisahan alur kerja yang terstruktur antara pengguna dan administrator melalui sistem autentikasi multi-role."
     ],
-    languagesAndFrameworks: ["TypeScript", "React", "GSAP", "Tailwind CSS"],
-    toolsAndInfra: ["IndexedDB", "WebSockets", "Vite", "Playwright"],
+    languagesAndFrameworks: [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Real-Time Database",
+      "Rule-Based Recommendation System"
+    ],
+    toolsAndInfra: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Android Studio"
+    ],
     imageUrl: "/images/projects/Projects (5).png",
     accentHex: "#10B981",
     mockupTheme: {
-      badge: "Chronos OS · Spatial Windowing",
-      heroHeadline: "Native-Grade Window Management in the Browser",
-      subtext: "Deterministic tiling, momentum physics, and instant workspace switching.",
+      badge: "Flutter & Firebase · Mobile App",
+      heroHeadline: "PawTrack — Pet Care & Health Monitoring App",
+      subtext: "Catat aktivitas harian, pantau kesehatan, dan dapatkan rekomendasi perawatan hewan peliharaan.",
       sections: [
         {
-          title: "Active Workspaces",
-          items: ["Workspace 01: Code & Terminal", "Workspace 02: Telemetry", "Workspace 03: Docs"]
+          title: "Fitur Utama",
+          items: ["Jurnal Aktivitas & Berat Badan", "Rule-Based Recommendation System", "Firebase RBAC & Real-Time Sync"]
         }
       ]
     }
   },
   {
-    id: "vortex-protocol",
-    title: "Vortex Liquidity",
-    category: "Web App",
-    year: "2026",
-    role: "Full-Stack Developer",
-    hook: "Multi-chain liquidity aggregator and real-time swap routing simulator with slippage telemetry.",
-    problem: "DeFi traders lacked transparent pre-trade routing simulations showing exact gas, slippage, and MEV protection across fragmented liquidity pools.",
+    id: "quiz-negara-mobile-app",
+    title: "Quiz Negara — Interactive Geography Learning App",
+    category: "Mobile App",
+    year: "2025",
+    role: "Mobile Developer (Proyek Kelompok)",
+    hook: "Aplikasi kuis mobile interaktif berbasis Flutter sebagai media pembelajaran geografi dan budaya dunia dengan tingkat kesulitan bertahap.",
+    problem: "Pembelajaran mengenai geografi dan budaya dunia sering terasa monoton apabila hanya disampaikan melalui bacaan statis tanpa interaksi langsung. Dibutuhkan media pembelajaran mobile yang eye-friendly, memiliki tingkat kesulitan bertahap, serta memberikan umpan balik langsung agar proses belajar lebih menarik.",
     solution: [
-      "Built a multi-hop pathfinding simulator comparing 14 networks in real time.",
-      "Integrated private RPC routing telemetry to visualize MEV sandwich protection.",
-      "Designed a high-contrast, scannable execution summary with instant quote refreshes."
+      "Mengembangkan aplikasi mobile interaktif menggunakan Flutter dan Dart dengan penerapan Object-Oriented Programming (OOP), Encapsulation, dan State Management via StatefulWidget.",
+      "Merancang antarmuka pengguna yang eye-friendly berlandaskan prinsip UI/UX Design dan Material Design, dilengkapi animasi transisi yang halus menggunakan Animation Controller.",
+      "Membangun sistem kuis interaktif dengan tingkat kesulitan bertahap (Easy, Medium, Hard) serta validasi jawaban secara real-time.",
+      "Menambahkan komponen progress bar dinamis, score keeper visual, serta dialog hasil dan sistem penilaian untuk memberikan umpan balik langsung kepada pengguna."
     ],
     results: [
-      "0.8s average quote refresh across 14 supported networks.",
-      "Saved users an average of 0.18% slippage per split-route swap.",
-      "Zero failed quote renders under simulated high-load stress tests."
+      "Menghadirkan pengalaman belajar geografi dan budaya dunia yang interaktif melalui tiga tingkat kesulitan kuis (Easy, Medium, Hard).",
+      "Memberikan umpan balik evaluasi belajar secara langsung lewat validasi jawaban real-time, score keeper visual, dan ringkasan skor akhir.",
+      "Menciptakan antarmuka mobile yang nyaman dipandang dan responsif berkat penerapan Material Design serta animasi transisi yang terukur."
     ],
-    languagesAndFrameworks: ["TypeScript", "React 19", "Next.js", "Tailwind CSS", "Go"],
-    toolsAndInfra: ["PostgreSQL", "Redis", "Docker", "Vercel"],
+    languagesAndFrameworks: [
+      "Flutter",
+      "Dart",
+      "OOP & Encapsulation",
+      "State Management (StatefulWidget)",
+      "Animation Controller",
+      "Material Design",
+      "UI/UX Design"
+    ],
+    toolsAndInfra: [
+      "Flutter",
+      "Dart",
+      "Android Studio"
+    ],
     imageUrl: "/images/projects/Projects (6).png",
     accentHex: "#8B5CF6",
     mockupTheme: {
-      badge: "Vortex DEX Feed · 0.8s Refresh",
-      heroHeadline: "Real-Time Multi-Chain Liquidity & Execution Telemetry",
-      subtext: "Optimize swap slippage and inspect split-route execution across 14 networks.",
+      badge: "Flutter · Material Design",
+      heroHeadline: "Quiz Negara — Interactive Geography Learning App",
+      subtext: "Media pembelajaran geografi dan budaya dunia dengan tingkat kesulitan bertahap.",
       sections: [
         {
-          title: "Routing Simulation",
-          items: ["Optimal Path: 3 Splits", "Expected Slippage: 0.012%", "MEV Protection: Active"]
+          title: "Level Kuis",
+          items: ["Easy, Medium & Hard", "Real-Time Answer Validation", "Progress Bar & Score Keeper"]
         }
       ]
     }
   },
   {
-    id: "prism-analytics",
-    title: "Prism Telemetry",
-    category: "Developer Tool",
-    year: "2026",
-    role: "Systems & Frontend Engineer",
-    hook: "Distributed tracing and edge log aggregation dashboard with virtual-scrolled flamegraphs.",
-    problem: "Engineering teams debugging edge workers struggled with slow log viewers that froze when filtering hundreds of thousands of structured JSON events.",
+    id: "escape-the-room-3d-game",
+    title: "Escape The Room — 3D Puzzle Adventure Game",
+    category: "Game Development",
+    year: "2025",
+    role: "Game Developer (Proyek Kelompok)",
+    hook: "Game 3D first-person puzzle adventure berbasis Unity dengan enam level tantangan interaktif untuk menguji logika dan ketangkasan pemain.",
+    problem: "Game edukasi maupun teka-teki sering kali terasa repetitif apabila hanya mengandalkan satu pola permainan yang sama dari awal hingga akhir. Dibutuhkan game 3D first-person yang mampu menyajikan variasi mekanisme tantangan di tiap level serta sistem penyimpanan progres agar pengalaman bermain tetap seru dan menantang.",
     solution: [
-      "Built a virtual-scrolled log viewer capable of rendering 500k+ live events smoothly.",
-      "Integrated OpenTelemetry trace correlation with interactive p50/p95/p99 breakdowns.",
-      "Optimized query filtering with debounced worker-thread indexing."
+      "Membangun game 3D first-person di Unity dengan menerapkan prinsip Object-Oriented Programming (OOP), Game Logic, Collision Detection, dan Event Handling.",
+      "Merancang enam level permainan dengan mekanisme tantangan yang bervariasi, meliputi memindahkan objek (puzzle interaktif), quiz, tebak gambar, parkour, mengumpulkan koin, hingga menemukan tombol tersembunyi.",
+      "Mengimplementasikan sistem progress level dan fitur save progress agar pemain dapat melanjutkan permainan secara bertahap hingga mencapai akhir permainan.",
+      "Mendesain antarmuka Main Menu dan Pengaturan Permainan yang intuitif menggunakan Unity UI dan Canva."
     ],
     results: [
-      "1.2M events/sec ingestion capacity with < 15ms query latency.",
-      "Zero UI freezes when inspecting 500k+ buffered log lines.",
-      "8.4x Zstd compression ratio on archived trace payloads."
+      "Menghasilkan game 3D first-person puzzle adventure yang utuh dengan enam level tantangan berbeda yang berjalan stabil dari awal hingga akhir.",
+      "Meningkatkan variasi pengalaman bermain melalui kombinasi puzzle logika, interaksi objek, dan rintangan parkour dalam satu alur permainan terpadu.",
+      "Memastikan progres pemain tersimpan secara akurat antar-level melalui integrasi sistem progress level dan save progress."
     ],
-    languagesAndFrameworks: ["TypeScript", "React 19", "Tailwind CSS", "Go"],
-    toolsAndInfra: ["ClickHouse", "Redis", "Cloudflare Workers", "OpenTelemetry"],
+    languagesAndFrameworks: [
+      "Object-Oriented Programming (OOP)",
+      "Game Logic",
+      "Collision Detection",
+      "Event Handling",
+      "User Interface Design"
+    ],
+    toolsAndInfra: [
+      "Unity",
+      "Visual Studio Code",
+      "Canva"
+    ],
     imageUrl: "/images/projects/Projects (7).png",
     accentHex: "#0EA5E9",
     mockupTheme: {
-      badge: "Prism Edge Telemetry · 99.99% Uptime",
-      heroHeadline: "Real-Time Distributed Tracing & Edge Observability",
-      subtext: "Inspect every request lifecycle and isolate p99 bottlenecks without sampling loss.",
+      badge: "Unity 3D · First-Person Puzzle",
+      heroHeadline: "Escape The Room — 3D Puzzle Adventure Game",
+      subtext: "Enam level tantangan interaktif: puzzle objek, quiz, tebak gambar, parkour, dan tombol tersembunyi.",
       sections: [
         {
-          title: "Global PoP Latency",
-          items: ["SIN: 11ms p95", "NRT: 14ms p95", "FRA: 18ms p95"]
+          title: "Mekanisme & Fitur",
+          items: ["6 Level Tantangan Berbeda", "Progress Level & Save Progress", "Collision Detection & Event Handling"]
         }
       ]
     }
