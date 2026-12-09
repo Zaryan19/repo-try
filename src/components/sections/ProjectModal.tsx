@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Project } from '@/data/projects';
 import { MockupView } from '@/components/ui/MockupView';
@@ -43,13 +44,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     };
   }, [project]);
 
-  if (!project) return null;
+  if (!project || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <div
         data-lenis-prevent
-        className="fixed inset-0 z-50 flex items-center justify-center pt-20 sm:pt-24 pb-6 px-4 sm:px-6 md:px-10 overscroll-contain"
+        className="fixed inset-0 z-[60] flex items-center justify-center pt-20 sm:pt-24 pb-6 px-4 sm:px-6 md:px-10 overscroll-contain"
       >
         {/* Backdrop */}
         <motion.div
@@ -209,6 +210,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { EXPERIENCE_DATA } from '@/data/config';
-import { MapPin, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export const Experience: React.FC = () => {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -87,7 +87,7 @@ export const Experience: React.FC = () => {
             </h2>
 
             <p className="text-sm md:text-base text-[#57534E] leading-relaxed max-w-md">
-              A decade-long commitment to performance engineering, design systems, and scaling distributed platforms from inception to millions of active users.
+              Passionate about building functional digital solutions through software development, UI/UX design, and continuous learning.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export const Experience: React.FC = () => {
                           >
                             {item.period}
                           </div>
-                          <div className="text-[11px] font-sans mt-0.5 truncate max-w-[145px]">
+                          <div className="text-[11px] font-sans mt-0.5 leading-snug max-w-[155px]">
                             {item.company}
                           </div>
                         </div>
@@ -172,28 +172,23 @@ export const Experience: React.FC = () => {
                         }`}
                       >
                         {/* Header row */}
-                        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-[#E2DDD2] pb-4">
-                          <div>
-                            <span className="text-xs font-mono font-semibold text-[#8C827A] block mb-1">
-                              {item.period}
-                            </span>
-                            <h3 className="text-xl md:text-2xl font-bold text-[#111111]">
-                              {item.role}
-                            </h3>
-                            <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#57534E] mt-1.5">
-                              <span className="font-semibold text-[#111111]">{item.company}</span>
-                              <span>·</span>
-                              <span className="flex items-center gap-1">
-                                <MapPin className="w-3.5 h-3.5" /> {item.location}
-                              </span>
-                            </div>
+                        <div className="border-b border-[#E2DDD2] pb-4 space-y-2">
+                          <span className="text-xs font-mono font-semibold text-[#8C827A] block">
+                            {item.period}
+                          </span>
+                          <h3 className="text-xl md:text-2xl font-bold text-[#111111]">
+                            {item.role}
+                          </h3>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#57534E]">
+                            <span className="font-semibold text-[#111111]">{item.company}</span>
+                            <span>·</span>
+                            <span>{item.location}</span>
                           </div>
-
-                          {/* Metrics Badge */}
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111111]/5 border border-[#111111]/10 text-[#111111] text-xs font-mono font-semibold self-start sm:self-auto">
-                            <TrendingUp className="w-3 h-3 text-emerald-600" />
-                            <span>{item.metrics}</span>
-                          </div>
+                          {item.metrics && (
+                            <p className="text-xs font-mono text-[#57534E] pt-0.5">
+                              {item.metrics}
+                            </p>
+                          )}
                         </div>
 
                         {/* Bullets */}

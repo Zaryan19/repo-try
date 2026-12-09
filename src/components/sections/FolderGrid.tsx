@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FolderCard } from '@/components/ui/FolderCard';
 import { FOLDERS } from '@/data/folderData';
 import { PROJECTS_DATA, type Project } from '@/data/projects';
@@ -157,86 +158,89 @@ export const FolderGrid: React.FC = () => {
         onClose={() => setSelectedProject(null)}
       />
 
-      {/* Certificate Lightbox Modal with Zoom In / Zoom Out */}
-      {selectedCert && (
-        <div
-          data-lenis-prevent
-          onClick={closeCert}
-          className="fixed inset-0 z-50 flex items-center justify-center pt-20 sm:pt-24 pb-6 px-4 sm:px-8 bg-[#111111]/75 backdrop-blur-sm overscroll-contain"
-        >
+      {/* Certificate Lightbox Modal with Zoom In / Zoom Out (Portaled to body to escape section z-10 stacking context) */}
+      {selectedCert &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-[#F5F2EB] border border-[#E2DDD2] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col gap-3"
+            data-lenis-prevent
+            onClick={closeCert}
+            className="fixed inset-0 z-[60] flex items-center justify-center pt-20 sm:pt-24 pb-6 px-4 sm:px-8 bg-[#111111]/75 backdrop-blur-sm overscroll-contain"
           >
-            {/* Top Controls: Zoom Out, Percentage, Zoom In, Reset, Close */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setCertZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
-                  disabled={certZoom <= 1}
-                  aria-label="Zoom out certificate"
-                  className="cursor-can-hover w-8 h-8 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-center text-[#111111] disabled:opacity-40 transition-colors [&>*]:pointer-events-none"
-                >
-                  <ZoomOut className="w-4 h-4 pointer-events-none" />
-                </button>
-                <span className="text-xs font-mono text-[#111111] px-2 tabular-nums min-w-[52px] text-center">
-                  {Math.round(certZoom * 100)}%
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setCertZoom((z) => Math.min(3, Number((z + 0.5).toFixed(2))))}
-                  disabled={certZoom >= 3}
-                  aria-label="Zoom in certificate"
-                  className="cursor-can-hover w-8 h-8 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-center text-[#111111] disabled:opacity-40 transition-colors [&>*]:pointer-events-none"
-                >
-                  <ZoomIn className="w-4 h-4 pointer-events-none" />
-                </button>
-                {certZoom > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full bg-[#F5F2EB] border border-[#E2DDD2] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col gap-3"
+            >
+              {/* Top Controls: Zoom Out, Percentage, Zoom In, Reset, Close */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setCertZoom(1)}
-                    aria-label="Reset zoom"
-                    className="cursor-can-hover w-8 h-8 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-center text-[#57534E] hover:text-[#111111] transition-colors [&>*]:pointer-events-none"
+                    onClick={() => setCertZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
+                    disabled={certZoom <= 1}
+                    aria-label="Zoom out certificate"
+                    className="cursor-can-hover w-8 h-8 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-center text-[#111111] disabled:opacity-40 transition-colors [&>*]:pointer-events-none"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 pointer-events-none" />
+                    <ZoomOut className="w-4 h-4 pointer-events-none" />
                   </button>
-                )}
+                  <span className="text-xs font-mono text-[#111111] px-2 tabular-nums min-w-[52px] text-center">
+                    {Math.round(certZoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCertZoom((z) => Math.min(3, Number((z + 0.5).toFixed(2))))}
+                    disabled={certZoom >= 3}
+                    aria-label="Zoom in certificate"
+                    className="cursor-can-hover w-8 h-8 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-center text-[#111111] disabled:opacity-40 transition-colors [&>*]:pointer-events-none"
+                  >
+                    <ZoomIn className="w-4 h-4 pointer-events-none" />
+                  </button>
+                  {certZoom > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setCertZoom(1)}
+                      aria-label="Reset zoom"
+                      className="cursor-can-hover w-8 h-8 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-center text-[#57534E] hover:text-[#111111] transition-colors [&>*]:pointer-events-none"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 pointer-events-none" />
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={closeCert}
+                  aria-label="Close certificate preview"
+                  className="cursor-can-hover w-8 h-8 rounded-xl bg-[#111111] text-[#F5F2EB] flex items-center justify-center shadow-sm hover:opacity-90 transition-opacity [&>*]:pointer-events-none"
+                >
+                  <X className="w-4 h-4 pointer-events-none" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={closeCert}
-                aria-label="Close certificate preview"
-                className="cursor-can-hover w-8 h-8 rounded-xl bg-[#111111] text-[#F5F2EB] flex items-center justify-center shadow-sm hover:opacity-90 transition-opacity [&>*]:pointer-events-none"
-              >
-                <X className="w-4 h-4 pointer-events-none" />
-              </button>
-            </div>
-
-            {/* Scrollable Zoom Viewport */}
-            <div
-              data-lenis-prevent
-              className="w-full h-[68vh] overflow-auto rounded-2xl border border-[#E2DDD2] bg-[#FAF8F4] p-3 overscroll-contain"
-            >
+              {/* Scrollable Zoom Viewport */}
               <div
-                className={certZoom === 1 ? 'w-full h-full flex items-center justify-center' : ''}
-                style={certZoom > 1 ? { width: `${certZoom * 100}%` } : undefined}
+                data-lenis-prevent
+                className="w-full h-[68vh] overflow-auto rounded-2xl border border-[#E2DDD2] bg-[#FAF8F4] p-3 overscroll-contain"
               >
-                <img
-                  src={selectedCert}
-                  alt="Certificate preview"
-                  className={
-                    certZoom === 1
-                      ? 'max-w-full max-h-full object-contain rounded-xl'
-                      : 'w-full h-auto block rounded-xl'
-                  }
-                />
+                <div
+                  className={certZoom === 1 ? 'w-full h-full flex items-center justify-center' : ''}
+                  style={certZoom > 1 ? { width: `${certZoom * 100}%` } : undefined}
+                >
+                  <img
+                    src={selectedCert}
+                    alt="Certificate preview"
+                    className={
+                      certZoom === 1
+                        ? 'max-w-full max-h-full object-contain rounded-xl'
+                        : 'w-full h-auto block rounded-xl'
+                    }
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

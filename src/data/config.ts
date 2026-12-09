@@ -92,44 +92,48 @@ export interface SkillCategory {
   }[];
 }
 
+const REST_API_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><rect width='36' height='36' rx='8' fill='%230F766E'/><text x='18' y='22' text-anchor='middle' font-family='monospace' font-size='11' font-weight='bold' fill='%23ffffff'>API</text></svg>";
+
 export const SKILLS_DATA: SkillCategory[] = [
   {
     title: "Frontend Craft & Motion",
-    description: "Creating tactile, buttery 60fps web applications with high visual precision.",
+    description: "Teknologi untuk membangun tampilan dan interaksi antarmuka.",
     skills: [
-      { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-      { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-      { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
+      { name: "HTML5", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
+      { name: "CSS3", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+      { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+      { name: "React.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
       { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
-      { name: "GSAP", logo: "https://cdn.simpleicons.org/greensock/0AE448" },
-      { name: "Framer Motion", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg" }
+      { name: "Framer Motion", logo: "https://cdn.simpleicons.org/framer/0055FF" }
     ]
   },
   {
     title: "Backend, Data & Cloud",
-    description: "Resilient microservices, edge computing, streaming pipelines, and ACID databases.",
+    description: "Teknologi untuk pengembangan server, API, database, dan layanan cloud.",
     skills: [
       { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-      { name: "Bun", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg" },
-      { name: "Go", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" },
+      { name: "Express.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
+      { name: "PHP", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" },
+      { name: "Laravel", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" },
       { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
-      { name: "Prisma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" },
-      { name: "Redis", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" },
-      { name: "GraphQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg" },
-      { name: "Cloudflare Workers", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" },
-      { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
-      { name: "Kubernetes", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" },
-      { name: "GitHub Actions", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" }
+      { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
+      { name: "Supabase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
+      { name: "Firebase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
+      { name: "RESTful API", logo: REST_API_ICON }
     ]
   },
   {
     title: "Architecture & Tooling",
-    description: "System design, testing discipline, observability, and anti-fragile workflows.",
+    description: "Tools untuk desain, perancangan sistem, dan pengembangan perangkat lunak.",
     skills: [
-      { name: "Vite", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
-      { name: "Turborepo", logo: "https://cdn.simpleicons.org/turborepo/EF4444" },
-      { name: "Vitest", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitest/vitest-original.svg" },
-      { name: "Playwright", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" }
+      { name: "Figma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" },
+      { name: "Cisco Packet Tracer", logo: "https://cdn.simpleicons.org/cisco/1BA0D7" },
+      { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
+      { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
+      { name: "Postman", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" },
+      { name: "VS Code", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
+      { name: "Canva", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg" }
     ]
   }
 ];
@@ -147,45 +151,31 @@ export interface ExperienceItem {
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    period: "2023 — Present",
-    role: "Lead Frontend Systems Architect",
-    company: "Apex Hypermedia",
-    location: "San Francisco, CA (Remote)",
+    period: "2024 — Present",
+    role: "Software Developer & UI/UX Designer",
+    company: "Academic & Independent Projects",
+    location: "Universitas Negeri Surabaya — Manajemen Informatika",
     type: "Full-Time",
     bullets: [
-      "Architected the design system and rendering engine supporting 12M monthly active sessions, cutting first contentful paint by 42%.",
-      "Pioneered GPU-accelerated motion guidelines ensuring zero frame drops on both low-power Android mobile devices and high-refresh displays.",
-      "Mentored a distributed squad of 14 engineers across 4 timezones in anti-slop frontend engineering, modular TypeScript patterns, and testing."
+      "Merancang UI/UX dan mengembangkan aplikasi web menggunakan React.js, Node.js, Express.js, PostgreSQL, serta PHP (MVC), termasuk sistem informasi publik dan platform rekrutmen magang.",
+      "Merancang antarmuka pengguna, prototipe interaktif, dan design system menggunakan Figma, serta mengembangkan aplikasi mobile lintas platform menggunakan Flutter & Dart dengan integrasi Firebase.",
+      "Mengembangkan game 3D berbasis Unity serta merancang dan mengonfigurasi simulasi jaringan multi-divisi, termasuk subnetting menggunakan Cisco Packet Tracer."
     ],
-    technologies: ["React", "TypeScript", "Next.js", "GSAP", "Tailwind CSS", "Playwright"],
-    metrics: "42% faster FCP · 12M+ Monthly Users"
+    technologies: ["HTML", "CSS", "JavaScript", "React.js", "Node.js", "Express.js", "PHP", "Laravel", "MySQL", "PostgreSQL", "Supabase", "Flutter", "Dart", "Firebase", "Figma", "Unity", "Cisco Packet Tracer"],
+    metrics: "7+ Projects · Web, Mobile, UI/UX & Software Development"
   },
   {
-    period: "2021 — 2023",
-    role: "Senior Creative Technologist",
-    company: "Veloce Interactive Studio",
-    location: "New York, NY",
-    type: "Full-Time",
+    period: "July 2024 — Sept 2024",
+    role: "Pramuniaga (Sales Assistant)",
+    company: "PT. Ramayana Lestari Sentosa Tbk",
+    location: "Dki Jakarta, Jakarta Timur",
+    type: "Praktik Kerja Lapangan",
     bullets: [
-      "Built immersive interactive web campaigns and product launch showcases for global luxury and tech brands.",
-      "Engineered bespoke canvas particle systems and physics-driven scroll navigation with strict 60fps budgets.",
-      "Created an open-source headless UI animation toolkit adopted by 5,000+ developers on GitHub."
+      "Melayani pelanggan dengan memberikan informasi produk, membantu pemilihan barang, serta menangani transaksi penjualan.",
+      "Menata dan memastikan ketersediaan produk, melakukan pengecekan stok, serta menjaga kerapian area penjualan.",
+      "Mendukung aktivitas promosi dan pencapaian target penjualan melalui pelayanan pelanggan yang komunikatif."
     ],
-    technologies: ["TypeScript", "Canvas 2D", "WebGL", "Framer Motion", "Lenis", "Zustand"],
-    metrics: "3x Awwwards Site of the Day · 5k+ GitHub Stars"
-  },
-  {
-    period: "2019 — 2021",
-    role: "Full-Stack Software Engineer",
-    company: "Synthetix Cloud Labs",
-    location: "Austin, TX",
-    type: "Full-Time",
-    bullets: [
-      "Designed and deployed real-time data streaming dashboards consuming 100k+ events/sec over WebSocket clusters.",
-      "Optimized SQL query plans and Redis cache invalidation strategies, reducing p99 API latency from 450ms down to 38ms.",
-      "Migrated monolithic frontend infrastructure to a modern Vite and React monorepo architecture."
-    ],
-    technologies: ["Node.js", "PostgreSQL", "Redis", "React", "Docker", "AWS"],
-    metrics: "91% Latency Reduction · 100k events/sec"
+    technologies: ["Customer Service", "Sales & Promotion", "Inventory & Stock Check", "Product Merchandising", "Communication"],
+    metrics: ""
   }
 ];

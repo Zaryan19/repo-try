@@ -83,9 +83,10 @@ export const Skills: React.FC = () => {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {[
-              "TypeScript", "React 19", "GSAP ScrollTrigger", "Lenis Smooth Scroll",
-              "Tailwind CSS", "Node.js", "Go", "PostgreSQL", "Redis",
-              "Docker", "Cloudflare Workers", "WebSockets", "Vite", "Turborepo"
+              "HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS", "Framer Motion",
+              "Node.js", "Express.js", "PHP", "Laravel", "PostgreSQL", "MySQL",
+              "Supabase", "Firebase", "RESTful API", "Unity", "Figma",
+              "Cisco Packet Tracer", "Git", "GitHub", "Postman", "VS Code", "Canva"
             ].map((tool, i) => (
               <span
                 key={i}
