@@ -18,10 +18,10 @@ export const FOLDERS: FolderItem[] = [
     count: 7,
     accent: '#111111',
     images: [
-      '/images/projects/Projects (1).png',
-      '/images/projects/Projects (2).png',
-      '/images/projects/Projects (3).png',
       '/images/projects/Projects (4).png',
+      '/images/projects/Projects (3).png',
+      '/images/projects/Projects (2).png',
+      '/images/projects/Projects (1).png',
     ],
   },
   {
@@ -30,10 +30,10 @@ export const FOLDERS: FolderItem[] = [
     count: 6,
     accent: '#4F46E5',
     images: [
-      '/images/certificates/Sertifikat (4).png',
-      '/images/certificates/Sertifikat (5).png',
-      '/images/certificates/Sertifikat (6).png',
       '/images/certificates/Sertifikat (1).png',
+      '/images/certificates/Sertifikat (6).png',
+      '/images/certificates/Sertifikat (5).png',
+      '/images/certificates/Sertifikat (4).png',
     ],
     galleryImages: [
       '/images/certificates/Sertifikat (4).png',
